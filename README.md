@@ -1,4 +1,4 @@
-# chinedumsunday.dev
+# chinedumsunday.com
 
 Personal portfolio — data engineering.
 
@@ -13,9 +13,10 @@ python3 -m http.server 8000
 - `index.html` — the site
 - `support.js` — runtime for the component format the page is authored in
 - `image-slot.js` — image placeholder element (portrait)
+- `og-image.png` — 1200×630 link-preview image (Open Graph / X)
 - `uploads/` — CV PDF
 
 ## Deploy
 
-GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
+Netlify, deploying from `main` (redirects in `netlify.toml`).
 Any static host (Netlify, Vercel, Cloudflare Pages) works with no configuration.
