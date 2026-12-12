@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chinedum Sunday — Data Engineer · Real-time &amp; Batch Pipelines</title>
-<meta name="description" content="Data engineer in Abuja, open to remote roles. Real-time and batch pipelines in Python, SQL, Airflow, dbt and BigQuery, plus blockchain development on Canton and Starknet.">
+<meta name="description" content="Data engineer in Abuja, open to remote roles. Real-time pipelines with LLM classification, quality gates and human approval; batch ELT on GCP with Airflow, dbt and BigQuery.">
 <link rel="canonical" href="https://chinedumsunday.com/">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -59,7 +59,7 @@
 </script>
 
 <meta property="og:title" content="Chinedum Sunday — Data Engineer · Real-time &amp; Batch Pipelines">
-<meta property="og:description" content="Data engineer in Abuja, open to remote roles. Real-time and batch pipelines in Python, SQL, Airflow, dbt and BigQuery, plus blockchain development on Canton and Starknet.">
+<meta property="og:description" content="Data engineer in Abuja, open to remote roles. Real-time pipelines with LLM classification, quality gates and human approval; batch ELT on GCP with Airflow, dbt and BigQuery.">
 <meta property="og:url" content="https://chinedumsunday.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chinedum Sunday">
@@ -70,7 +70,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chinedum Sunday — Data Engineer · Real-time &amp; Batch Pipelines">
-<meta name="twitter:description" content="Data engineer in Abuja, open to remote roles. Real-time and batch pipelines in Python, SQL, Airflow, dbt and BigQuery, plus blockchain development on Canton and Starknet.">
+<meta name="twitter:description" content="Data engineer in Abuja, open to remote roles. Real-time pipelines with LLM classification, quality gates and human approval; batch ELT on GCP with Airflow, dbt and BigQuery.">
 <meta name="twitter:creator" content="@chinedum_e_s">
 <meta name="twitter:image" content="https://chinedumsunday.com/og-image.png">
 
@@ -97,6 +97,9 @@
     transition: transform 180ms ease-out;
   }
   a[data-wipe]:hover::after { transform: scaleX(1); }
+  /* Content column: borders and backgrounds stay full-bleed on the outer
+     element; .wrap centres what is inside at up to 1200px. */
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; }
   @keyframes heroLine { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -116,28 +119,30 @@
     <rect width="100%" height="100%" filter="url(#filmgrain)"></rect>
   </svg>
 
-  <nav style="position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 5vw;border-bottom:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(10px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)">
+  <nav style="position:sticky;top:0;z-index:20;padding:14px 5vw;border-bottom:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(10px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)">
     <div ref="{{ progress }}" style="position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--accent);opacity:0.7;transform:scaleX(0);transform-origin:left center"></div>
-    <a href="#top" style="color:var(--fg)">Chinedum Sunday</a>
-    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-      <div style="display:flex;gap:28px">
-        <a data-wipe="1" href="#experience" style="color:var(--muted)">Experience</a>
-        <a data-wipe="1" href="#work" style="color:var(--muted)">Work</a>
-        <a data-wipe="1" href="#about" style="color:var(--muted)">About</a>
-        <a data-wipe="1" href="#contact" style="color:var(--muted)">Contact</a>
-      </div>
-      <div style="display:flex;align-items:center;gap:24px">
-        <span ref="{{ clockWide }}" style="letter-spacing:0.1em;white-space:nowrap">WAT</span>
-        <button type="button" onClick="{{ toggleTheme }}" aria-label="Switch between light and dark theme" title="Switch theme" style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1;color:var(--muted);background:none;border:1px solid var(--line-3);padding:7px 10px;cursor:pointer;transition:color 200ms ease-out,border-color 200ms ease-out" style-hover="color:var(--accent);border-color:var(--accent)">&#9680;</button>
-        <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border:1px solid var(--line-3);padding:7px 12px" style-hover="color:var(--accent);border-color:var(--accent)">CV &darr;</a>
-      </div>
-    </sc-if>
-    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;align-items:center;gap:16px">
-        <span ref="{{ clockNarrow }}" style="letter-spacing:0.1em;white-space:nowrap">WAT</span>
-        <button type="button" onClick="{{ toggleMenu }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg);background:none;border:1px solid var(--line-3);padding:7px 12px;cursor:pointer">Menu</button>
-      </div>
-    </sc-if>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#top" style="color:var(--fg)">Chinedum Sunday</a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:28px">
+          <a data-wipe="1" href="#experience" style="color:var(--muted)">Experience</a>
+          <a data-wipe="1" href="#work" style="color:var(--muted)">Work</a>
+          <a data-wipe="1" href="#about" style="color:var(--muted)">About</a>
+          <a data-wipe="1" href="#contact" style="color:var(--muted)">Contact</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:24px">
+          <span ref="{{ clockWide }}" style="letter-spacing:0.1em;white-space:nowrap">WAT</span>
+          <button type="button" onClick="{{ toggleTheme }}" aria-label="Switch between light and dark theme" title="Switch theme" style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1;color:var(--muted);background:none;border:1px solid var(--line-3);padding:7px 10px;cursor:pointer;transition:color 200ms ease-out,border-color 200ms ease-out" style-hover="color:var(--accent);border-color:var(--accent)">&#9680;</button>
+          <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border:1px solid var(--line-3);padding:7px 12px" style-hover="color:var(--accent);border-color:var(--accent)">CV &darr;</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:16px">
+          <span ref="{{ clockNarrow }}" style="letter-spacing:0.1em;white-space:nowrap">WAT</span>
+          <button type="button" onClick="{{ toggleMenu }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg);background:none;border:1px solid var(--line-3);padding:7px 12px;cursor:pointer">Menu</button>
+        </div>
+      </sc-if>
+    </div>
   </nav>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:sticky;top:47px;z-index:19;display:flex;flex-direction:column;gap:18px;padding:22px 5vw;border-bottom:1px solid var(--line);background:var(--menu-bg);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase">
@@ -151,13 +156,14 @@
   </sc-if>
 
   <header id="top" style="position:relative;z-index:1;display:flex;flex-direction:column;padding:{{ heroPadT }} 5vw {{ heroPadB }}">
+    <div class="wrap">
     <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:{{ heroStack }}">
-      <div data-hero="0" style="animation:heroLine 500ms ease-out 0ms both;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);line-height:1.6">Data Engineer &middot; Real-time &amp; Batch Pipelines &middot; Blockchain Developer</div>
+      <div data-hero="0" style="animation:heroLine 500ms ease-out 0ms both;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);line-height:1.6">Data Engineer &middot; Real-time &amp; Batch Pipelines</div>
       <h1 style="margin:0;font-size:clamp(32px,4.4vw,64px);line-height:1.0;font-weight:900;letter-spacing:-0.032em;max-width:22ch;text-wrap:balance">
         <span data-hero="1" style="display:block;animation:heroLine 500ms ease-out 0ms both">I build pipelines that run</span>
         <span data-hero="2" style="display:block;animation:heroLine 500ms ease-out 80ms both">when nobody&rsquo;s watching.</span>
       </h1>
-      <p data-hero="3" style="margin:0;animation:heroLine 500ms ease-out 160ms both;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--fg);max-width:62ch">Real-time pipelines with LLM classification, quality gates and human approval. Batch ELT on GCP with <strong style="font-weight:700;color:var(--accent)">Airflow, dbt and BigQuery</strong>. On the blockchain side, DAML on Canton and Cairo on Starknet.</p>
+      <p data-hero="3" style="margin:0;animation:heroLine 500ms ease-out 160ms both;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--fg);max-width:62ch">Real-time pipelines with LLM classification, quality gates and human approval. Batch ELT on GCP with <strong style="font-weight:700;color:var(--accent)">Airflow, dbt and BigQuery</strong>.</p>
       <div data-hero="4" style="animation:heroLine 500ms ease-out 220ms both;display:flex;flex-wrap:wrap;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase">
           <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Python</span>
           <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">SQL</span>
@@ -175,12 +181,13 @@
         <a data-wipe="1" href="#contact" style="color:var(--muted);padding-bottom:6px">Get in touch</a>
       </div>
     </div>
+    </div>
   </header>
 
     <section id="experience" data-screen-label="Experience" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:90px 5vw">
+    <div class="wrap">
     <div data-reveal="1">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase">(01) &nbsp; Experience</div>
-      <h2 style="margin:24px 0 0;font-size:clamp(26px,3.2vw,44px);line-height:1.05;font-weight:800;letter-spacing:-0.028em;max-width:24ch">Experience</h2>
+      <h2 style="margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.05;font-weight:800;letter-spacing:-0.028em;max-width:24ch">Experience</h2>
     </div>
     <div data-stagger="80" style="margin-top:56px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
       <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:8px 32px;border-top:1px solid var(--line);padding:30px 0">
@@ -188,13 +195,6 @@
         <div style="display:flex;flex-direction:column;gap:9px">
           <div style="font-size:19px;font-weight:700;letter-spacing:-0.016em">Community Moderator <span style="color:var(--muted);font-weight:400">&middot; Cantor8 (Canton Network)</span></div>
           <div style="color:var(--muted);font-size:15px;line-height:1.6;max-width:62ch">Moderate the developer and user community for a Canton Network ecosystem project. Where the DAML work started.</div>
-        </div>
-      </div>
-      <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:8px 32px;border-top:1px solid var(--line);padding:30px 0">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);padding-top:5px">2026</div>
-        <div style="display:flex;flex-direction:column;gap:9px">
-          <div style="font-size:19px;font-weight:700;letter-spacing:-0.016em">Data Engineer <span style="color:var(--muted);font-weight:400">&middot; <a href="https://github.com/chinedumsunday/due-fx-analytics-platform" target="_blank" rel="noopener" style="color:var(--fg);border-bottom:1px solid var(--line-3);transition:border-color 200ms ease-out" style-hover="border-bottom-color:var(--accent)">Due FX</a></span></div>
-          <div style="color:var(--muted);font-size:15px;line-height:1.6;max-width:62ch">A simulated Nigerian fintech remittance analytics platform, built end to end on GCP &mdash; Airflow, dbt, BigQuery, Metabase. Idempotent loads, so a re-run is never a duplicate.</div>
         </div>
       </div>
       <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:8px 32px;border-top:1px solid var(--line);padding:30px 0">
@@ -208,12 +208,13 @@
     <div style="margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">
       <a data-wipe="1" href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border-bottom:1px solid var(--line-3);padding-bottom:5px">Full CV &darr;</a>
     </div>
+    </div>
   </section>
 
   <section id="work" data-screen-label="Selected work" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:90px 5vw">
+    <div class="wrap">
     <div data-reveal="1">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase">(02) &nbsp; Work</div>
-      <h2 style="margin:24px 0 0;font-size:clamp(30px,4.4vw,64px);line-height:1.0;font-weight:800;letter-spacing:-0.032em;max-width:22ch">Selected work</h2>
+      <h2 style="margin:0;font-size:clamp(30px,4.4vw,64px);line-height:1.0;font-weight:800;letter-spacing:-0.032em;max-width:22ch">Selected work</h2>
     </div>
 
     <div data-stagger="100" style="margin-top:64px;display:flex;flex-direction:column">
@@ -259,7 +260,7 @@
 
       <article data-reveal="1" data-card="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(260px,28%)),1fr));gap:40px;border-top:1px solid var(--line);border-left:2px solid transparent;padding:56px 0 56px 24px;transition:background 200ms ease-out,border-left-color 200ms ease-out" style-hover="background:var(--card);border-left-color:var(--accent)">
         <div style="display:flex;flex-direction:column;gap:16px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted)">02</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted)">02 &nbsp;&middot;&nbsp; Personal project</div>
           <h3 style="margin:0;font-size:clamp(26px,2.8vw,40px);line-height:1.05;font-weight:800;letter-spacing:-0.028em;color:var(--fg)">Due FX Analytics Platform</h3>
           <div style="font-size:17px;color:var(--accent);line-height:1.4">A simulated Nigerian fintech remittance analytics platform, end to end on GCP.</div>
         </div>
@@ -283,7 +284,7 @@
               <text data-dotlabel="1" x="570" y="46">METABASE</text>
             </g>
           </svg>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">30,000 synthetic transactions &middot; log-normal amounts &middot; evening-peaked intraday curve</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">30,000 synthetic transactions &middot; 6-stage ELT on GCP</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;justify-content:space-between">
           <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">PostgreSQL &rarr; Airflow &rarr; GCS &rarr; dbt &rarr; BigQuery &rarr; Metabase. Corridor-weighted synthetic transactions seed the warehouse; dbt models turn raw events into FX corridor margins analysts can query. Loads are idempotent, so a re-run is never a duplicate.</p>
@@ -319,7 +320,7 @@
               <text data-dotlabel="1" x="560" y="46">BIGQUERY</text>
             </g>
           </svg>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">101,000 usage records &middot; volume by daypart &middot; peak-hour concentration</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">101,000 records &middot; 24-task Airflow DAG</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;justify-content:space-between">
           <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">A 24-task Airflow DAG ingests telecom usage data and lands it in BigQuery through idempotent MERGE loads. Task-level retries and dependency ordering mean a partial failure resumes rather than restarts.</p>
@@ -333,12 +334,13 @@
       </article>
 
     </div>
+    </div>
   </section>
 
   <section id="more-work" data-screen-label="More work" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:90px 5vw">
+    <div class="wrap">
     <div data-reveal="1">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase">(03) &nbsp; More work</div>
-      <h2 style="margin:24px 0 0;font-size:clamp(26px,3.2vw,44px);line-height:1.05;font-weight:800;letter-spacing:-0.028em;max-width:24ch">More work</h2>
+      <h2 style="margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.05;font-weight:800;letter-spacing:-0.028em;max-width:24ch">More work</h2>
     </div>
     <ul style="list-style:none;margin:56px 0 0;padding:0;border-bottom:1px solid var(--line)">
       <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
@@ -367,25 +369,26 @@
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">SQL &middot; MongoDB</div>
       </li>
       <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
-        <a href="https://github.com/chinedumsunday/canton-marketplace" target="_blank" rel="noopener" style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg);width:fit-content">Canton / DAML apps <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
+        <div style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg)">Canton / DAML apps</div>
         <div style="color:var(--muted);font-size:15px;line-height:1.55">Marketplace, Treasury and Loyalty: full-stack DAML apps on a local Canton node, with rules enforced in the contract.
-          <span style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px"><a href="https://github.com/chinedumsunday/canton-treasury_practice" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Treasury &#8599;</a><a href="https://github.com/chinedumsunday/canton-loyalty" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Loyalty &#8599;</a></span></div>
+          <span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:6px"><a href="https://github.com/chinedumsunday/canton-marketplace" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Marketplace &#8599;</a><span aria-hidden="true" style="color:var(--muted)">&middot;</span><a href="https://github.com/chinedumsunday/canton-treasury_practice" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Treasury &#8599;</a><span aria-hidden="true" style="color:var(--muted)">&middot;</span><a href="https://github.com/chinedumsunday/canton-loyalty" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Loyalty &#8599;</a></span></div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Canton &middot; DAML</div>
       </li>
       <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
         <a href="https://github.com/chinedumsunday/StarkPay" target="_blank" rel="noopener" style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg);width:fit-content">StarkPay <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
-        <div style="color:var(--muted);font-size:15px;line-height:1.55">Gasless invoice payments on Starknet. Shareable payment links; clients pay with just their email, with no wallet, seed phrase or gas. WP1 Developer Bounty submission.
-          <span style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px"><a href="https://github.com/chinedumsunday/StarkPay" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Source &#8599;</a><a href="https://stark-pay-beta.vercel.app" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Demo &#8599;</a></span></div>
+        <div style="color:var(--muted);font-size:15px;line-height:1.55">Gasless invoice payments on Starknet. Clients pay with just their email, with no wallet or gas.
+          <span style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px"><a href="https://stark-pay-beta.vercel.app" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Demo &#8599;</a></span></div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Starknet &middot; Cairo</div>
       </li>
     </ul>
     <div style="margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">Web3 updates on X: <a data-wipe="1" href="https://x.com/blocknedu" target="_blank" rel="noopener" style="color:var(--fg)">@blocknedu</a></div>
+    </div>
   </section>
 
   <section id="about" data-screen-label="About" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:90px 5vw;overflow:hidden">
+    <div class="wrap">
     <div data-reveal="1">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase">(04) &nbsp; About</div>
-      <h2 style="margin:24px 0 0;font-size:clamp(28px,3.4vw,48px);line-height:1.02;font-weight:800;letter-spacing:-0.032em;max-width:20ch">About</h2>
+      <h2 style="margin:0;font-size:clamp(28px,3.4vw,48px);line-height:1.02;font-weight:800;letter-spacing:-0.032em;max-width:20ch">About</h2>
     </div>
     <div style="position:relative;margin-top:56px;display:grid;grid-template-columns:{{ aboutCols }};gap:56px;align-items:start">
       <div data-reveal="1" style="position:relative;padding:14px;border:1px solid var(--line-2)">
@@ -402,7 +405,6 @@
       <div data-reveal="1" style="display:flex;flex-direction:column;gap:28px">
         <p style="margin:0;color:var(--fg);font-size:17px;line-height:1.7;max-width:58ch">I came to data engineering from statistics, which is why I care less about the dashboard and more about whether the number behind it can be trusted at 3am. I build pipelines that are boring on purpose: idempotent, observable, and easy for the next person to read.</p>
         <p style="margin:0;color:var(--muted);font-size:17px;line-height:1.7;max-width:58ch">I&rsquo;m in Abuja and work with teams anywhere.</p>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:var(--fg);line-height:1.5">Currently: Community Moderator at Cantor8 (Canton Network) &middot; Building the Due FX Analytics Platform &middot; Maintaining <a href="https://github.com/chinedumsunday/newsdesk" target="_blank" rel="noopener" style="color:var(--fg);border-bottom:1px solid var(--line-3)" style-hover="border-bottom-color:var(--accent)">newsdesk</a> (open source) &middot; Open to remote data engineering roles</div>
         <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:24px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:var(--muted);line-height:1.5">
           <div>B.Sc. Statistics &mdash; University of Nigeria, Nsukka</div>
           <div>Professional Diploma, Data Engineering &mdash; AltSchool Africa</div>
@@ -410,12 +412,13 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
   <section id="contact" data-screen-label="Contact" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:90px 5vw;overflow:hidden">
+    <div class="wrap">
     <div data-reveal="1" style="position:relative">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase">(05) &nbsp; Contact</div>
-      <h2 style="margin:24px 0 0;font-size:clamp(30px,4.4vw,64px);line-height:1.0;font-weight:900;letter-spacing:-0.032em">Say hello</h2>
+      <h2 style="margin:0;font-size:clamp(30px,4.4vw,64px);line-height:1.0;font-weight:900;letter-spacing:-0.032em">Say hello</h2>
       <div style="margin-top:48px;display:flex;flex-direction:column;gap:32px">
         <a href="mailto:chinedumsunday5@gmail.com" style="font-size:clamp(20px,2.6vw,38px);letter-spacing:-0.02em;color:var(--accent);width:fit-content;border-bottom:1px solid var(--line-2);padding-bottom:8px;transition:border-color 200ms ease-out" style-hover="border-bottom-color:var(--accent)">chinedumsunday5@gmail.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">
@@ -427,12 +430,15 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
-  <footer style="position:relative;z-index:1;border-top:1px solid var(--line);padding:32px 5vw;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)">
-    <span>Chinedum Sunday</span>
-    <span>Open to remote data engineering roles &middot; Abuja, WAT (UTC+1)</span>
-    <span ref="{{ yearRef }}">&copy; 2026</span>
+  <footer style="position:relative;z-index:1;border-top:1px solid var(--line);padding:32px 5vw;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between">
+      <span>Chinedum Sunday</span>
+      <span>Abuja, WAT (UTC+1)</span>
+      <span ref="{{ yearRef }}">&copy; 2026</span>
+    </div>
   </footer>
 </div>
 </x-dc>
