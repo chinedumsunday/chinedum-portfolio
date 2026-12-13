@@ -251,6 +251,12 @@ export default async (req, context) => {
     } else {
       console.error("ask: unexpected error", err);
     }
-    return json(502, { error: `Something went wrong. Please try again, or email ${CONTACT}.`, remaining: slot.remaining + 1 }, origin);
+    // A short, non-sensitive code (HTTP status or failure kind) so problems can
+    // be diagnosed from the browser without reading function logs.
+    const code = err instanceof Anthropic.APIConnectionTimeoutError ? "timeout"
+      : err instanceof Anthropic.APIConnectionError ? "network"
+      : err instanceof Anthropic.APIError ? String(err.status ?? "api")
+      : "internal";
+    return json(502, { error: `Something went wrong. Please try again, or email ${CONTACT}.`, code, remaining: slot.remaining + 1 }, origin);
   }
 };
