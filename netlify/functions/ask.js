@@ -256,7 +256,7 @@ export default async (req, context) => {
     const code = err instanceof Anthropic.APIConnectionTimeoutError ? "timeout"
       : err instanceof Anthropic.APIConnectionError ? "network"
       : err instanceof Anthropic.APIError ? String(err.status ?? "api")
-      : `internal:${err?.name || "Error"}`;
+      : `internal:${err?.name || "Error"}:${String(err?.message || "").replace(/sk-ant-[\w-]*/g, "[key]").replace(/[A-Za-z0-9_-]{24,}/g, "[redacted]").slice(0, 160)}`;
     return json(502, { error: `Something went wrong. Please try again, or email ${CONTACT}.`, code, remaining: slot.remaining + 1 }, origin);
   }
 };
