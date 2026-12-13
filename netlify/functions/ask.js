@@ -211,9 +211,16 @@ export default async (req, context) => {
   }
 
   const fake = Netlify.env.get("ASK_FAKE_MODEL") === "1" && context.deploy?.context === "dev";
-  if (!fake && !Netlify.env.get("ANTHROPIC_API_KEY")) {
+  const key = (Netlify.env.get("ANTHROPIC_API_KEY") || "").trim();
+  if (!fake && !key) {
     console.error("ask: ANTHROPIC_API_KEY is not set");
     return json(503, { error: `The assistant is offline right now. Email Chinedum at ${CONTACT}.` }, origin);
+  }
+  // A key is plain printable ASCII with no spaces; anything else means extra
+  // text was pasted into the dashboard along with it.
+  if (!fake && !/^[\x21-\x7e]+$/.test(key)) {
+    console.error("ask: ANTHROPIC_API_KEY contains spaces or non-ASCII characters; re-paste just the key");
+    return json(503, { error: `The assistant is offline right now. Email Chinedum at ${CONTACT}.`, code: "key_format" }, origin);
   }
 
   const store = getStore({ name: "ask-limits", consistency: "strong" });
@@ -256,7 +263,7 @@ export default async (req, context) => {
     const code = err instanceof Anthropic.APIConnectionTimeoutError ? "timeout"
       : err instanceof Anthropic.APIConnectionError ? "network"
       : err instanceof Anthropic.APIError ? String(err.status ?? "api")
-      : `internal:${err?.name || "Error"}:${String(err?.message || "").replace(/sk-ant-[\w-]*/g, "[key]").replace(/[A-Za-z0-9_-]{24,}/g, "[redacted]").slice(0, 160)}`;
+      : `internal:${err?.name || "Error"}`;
     return json(502, { error: `Something went wrong. Please try again, or email ${CONTACT}.`, code, remaining: slot.remaining + 1 }, origin);
   }
 };
