@@ -154,7 +154,7 @@ async function askClaude(question) {
   if (Netlify.env.get("ASK_FAKE_MODEL") === "1" && Netlify.context?.deploy?.context === "dev") {
     return `(test mode) You asked: "${question.slice(0, 60)}". No model was called.`;
   }
-  const client = new Anthropic({ apiKey: Netlify.env.get("ANTHROPIC_API_KEY"), maxRetries: 1, timeout: 20_000 });
+  const client = new Anthropic({ apiKey: (Netlify.env.get("ANTHROPIC_API_KEY") || "").trim(), maxRetries: 1, timeout: 20_000 });
   const response = await client.messages.create({
     model: MODEL,
     max_tokens: MAX_TOKENS,
@@ -256,7 +256,7 @@ export default async (req, context) => {
     const code = err instanceof Anthropic.APIConnectionTimeoutError ? "timeout"
       : err instanceof Anthropic.APIConnectionError ? "network"
       : err instanceof Anthropic.APIError ? String(err.status ?? "api")
-      : "internal";
+      : `internal:${err?.name || "Error"}`;
     return json(502, { error: `Something went wrong. Please try again, or email ${CONTACT}.`, code, remaining: slot.remaining + 1 }, origin);
   }
 };
