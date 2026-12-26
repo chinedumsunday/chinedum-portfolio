@@ -760,7 +760,7 @@ class Component extends DCLogic {
     .lightbox-close { min-height: 44px; padding: 10px 16px; }
   }
   /* Touch screens: say the images open, since there is no hover. */
-  @media (hover: none) and (pointer: coarse) {
+  @media (pointer: coarse), (hover: none) {
     .zoom::after { content: "Tap to enlarge"; opacity: 1; }
   }
   /* Keyboard focus on the page's own links and buttons. */
@@ -802,7 +802,7 @@ class Component extends DCLogic {
     <button type="button" class="lightbox-close" id="lightbox-close">Close ✕</button>
   </div>
   <div class="lightbox-body" id="lightbox-body"><img id="lightbox-img" alt=""></div>
-  <div class="lightbox-hint" id="lightbox-hint">Double-click to zoom, then drag or scroll to move around.</div>
+  <div class="lightbox-hint" id="lightbox-hint"></div>
 </dialog>
 <script>
 (function () {
@@ -810,9 +810,10 @@ class Component extends DCLogic {
       cap = document.getElementById("lightbox-cap"), body = document.getElementById("lightbox-body"),
       opener = null, scale = 1, closingFromHistory = false;
   if (!box || typeof box.showModal !== "function") return;
-  var touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  // Any touch-first device (coarse pointer or no hover) gets tap wording.
+  var touch = window.matchMedia("(pointer: coarse), (hover: none)").matches;
   document.getElementById("lightbox-hint").textContent = touch
-    ? "Pinch or double-tap to zoom, drag to move, back to close."
+    ? "Double-tap to zoom, pinch to resize, drag to move, back to close."
     : "Double-click to zoom, then drag the scrollbars or scroll to move around.";
 
   // Zoom by widening the image inside a scrolling box, keeping the point (cx, cy) in place.
