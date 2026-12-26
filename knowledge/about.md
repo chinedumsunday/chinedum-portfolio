@@ -66,12 +66,14 @@ Repository: github.com/chinedumsunday/newsdesk. MIT licence.
 
 Repository: github.com/chinedumsunday/due-fx-analytics-platform.
 
-- A simulated Nigerian fintech remittance analytics platform, built end to end on GCP. "Due" is a simulated company; the transaction data comes from his own PostgreSQL transaction simulator (seeded with 30,000 synthetic transactions). The FX rates themselves are real.
+- A simulated Nigerian fintech remittance analytics platform, built end to end on GCP. "Due" is a simulated company; the transaction data comes from his own PostgreSQL transaction simulator: it was seeded with 30,000 synthetic transactions, then a live mode kept adding more, so the warehouse's last build (16 September 2026) holds 99,000+ simulated transactions. The FX rates themselves are real.
 - Six-stage ELT: PostgreSQL → Airflow → GCS → dbt → BigQuery → Metabase.
 - Three sources feed a dimensional BigQuery warehouse through Airflow: Central Bank of Nigeria official rates (REST API, landed as a full daily snapshot), parallel-market rates (abokidollar's JSON API), and incremental extraction of new and updated transactions from PostgreSQL by updated_at. Reference tables (users, corridors) are also copied from PostgreSQL daily. The original design planned HTML scraping for the parallel-market leg; it was replaced by the JSON API because no scrapeable source was reliable (recorded in an ADR).
 - 36 dbt tests: 34 generic (not-null, unique, relationships, accepted values, unique combinations) and 2 custom. The two custom tests catch inverted buy/sell rates; on CBN's published archive they flagged 35 bad rows out of 61,957 (decimal-point errors, truncated digits, small inversions), which are kept and reported as warnings rather than silently corrected (ADR-011). Stale feeds are caught at ingestion: the rate DAGs fail when the latest rates are more than two days old, and dbt sources have freshness thresholds. The repository has no test aimed at mislabelled currencies, so do not claim one.
 - Three Metabase dashboards (Executive, Pricing, Operations). Alerting via Telegram; CI with GitHub Actions.
 - Design decisions recorded as ADRs (for example daily snapshots versus incremental extraction, and validating after landing). Built to an infrastructure budget under $50 a month, with budget alerts and lifecycle rules.
+- Loads are idempotent: re-running an extraction window doesn't create duplicate transactions (staging keeps one row per transaction ID).
+- Known limitations, documented in the project README: missed extraction windows are not backfilled (1,335 of 100,640 transaction IDs, 1.3%, are absent from the 16 September 2026 build, consistent with missed windows; run logs not yet checked); the raw files a dbt rebuild needs are no longer available; and dim_date starts in 2025, so older CBN rates have no matching date. Fixes are planned, not done.
 - Built as an 11-day project.
 - Stack: Apache Airflow, dbt, BigQuery, GCS, PostgreSQL, Metabase, Docker, GitHub Actions.
 

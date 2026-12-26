@@ -307,10 +307,10 @@
               <li data-dot="1"><span class="strip-node" aria-hidden="true"></span><span class="strip-label" data-dotlabel="1">Metabase</span></li>
             </ol>
           </div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">30,000 synthetic transactions &middot; 36 dbt tests &middot; 3 sources</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">99,000+ simulated transactions &middot; 36 dbt tests &middot; 3 sources</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;justify-content:space-between">
-          <p style="margin:0;color:var(--text-2);font-size:16px;line-height:1.65;max-width:60ch">The FX rates are real; the transactions are simulated. Airflow pulls official CBN rates from a REST API, parallel-market rates from a JSON API, and simulated transactions incrementally from PostgreSQL. dbt models them in BigQuery for Metabase. Custom dbt tests catch inverted buy/sell rates, and ingestion checks fail any feed more than two days old. Loads are idempotent, so a re-run never duplicates data.</p>
+          <p style="margin:0;color:var(--text-2);font-size:16px;line-height:1.65;max-width:60ch">The FX rates are real; the transactions are simulated. Airflow pulls official CBN rates from a REST API, parallel-market rates from a JSON API, and simulated transactions incrementally from PostgreSQL. dbt models them in BigQuery for Metabase. Custom dbt tests catch inverted buy/sell rates, and ingestion checks fail any feed more than two days old. Loads are idempotent: re-running an extraction window doesn&rsquo;t create duplicate transactions.</p>
           <div style="display:flex;gap:8px 12px;align-items:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase">
             <div style="display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0">
               <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Airflow</span>
