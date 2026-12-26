@@ -8,7 +8,7 @@ Sources: his CV (December 2026), his portfolio site chinedumsunday.com, and the 
 - Headline on his site: Data Engineer · Real-time & Batch Pipelines. Tagline: "I build data pipelines you can trust at 3am."
 - Based in Abuja, Nigeria (WAT, UTC+1). Open to remote data engineering roles, working with teams anywhere.
 - Background: B.Sc. in Statistics, then a Professional Diploma in Data Engineering.
-- Builds pipelines end to end: real-time ingestion with LLM-assisted processing behind validation gates, and batch ELT on GCP with Airflow, dbt and BigQuery. Also builds on the Canton Network with DAML.
+- Builds pipelines end to end: real-time ingestion with LLM drafting behind validation gates, and batch ELT on GCP with Airflow, dbt and BigQuery. Also builds on the Canton Network with DAML.
 - Cares about the parts that make data trustworthy: idempotent loads, data quality checks, tests, CI and documented design decisions.
 
 ## Contact
@@ -52,12 +52,13 @@ Repository: github.com/chinedumsunday/newsdesk. MIT licence.
 - A real-time news pipeline with quality gates and human-in-the-loop approval. It is a generic open-source project; it is not described as running for any company.
 - Ingests RSS/Atom feeds, JSON APIs, official economic calendars and, optionally, X accounts.
 - Groups items from different sources about the same event into one story (cross-source event grouping and dedup).
-- An LLM (Claude, or an offline rules provider) drafts a headline and summary and flags market impact, impact level and category. Fixed, deterministic rules then assign each story's class and tier; the LLM does not decide the tier.
+- An LLM (Claude, or an offline rules provider in dry runs without an API key) writes the headline and summary, flags whether the story has market impact, rates the impact level, names affected currency pairs and suggests a category. Fixed, deterministic rules then assign each story's class, category and tier. The market-impact flag is one input to those rules, and the suggested category is kept only if the rules accept it. The LLM does not decide the class or the tier.
 - Quality gates check the draft against the source and the official calendar: figures, dates, names, quotes, regions and causes. Data stories are published only once an official calendar shows the release. Entity and date correction; boilerplate filtering.
-- Approval: anything that fails a check is held with a reason. Top-tier stories always need a person, through Telegram buttons, a dashboard or the CLI; lower tiers can be configured to auto-approve. The reason: a forecast reported as the actual result does more harm than no story, so the highest-stakes stories always get a human check.
+- Approval: anything that fails a check is held with a reason until a person releases or rejects it. Tier-1 stories always need a person, through Telegram buttons, the dashboard or the CLI; the config check rejects any setting that would auto-approve tier 1. Which lower tiers publish on their own is set in config (approval.auto_approve_tiers): the shipped config auto-approves tier-2 and tier-3 stories that pass every check, and if the setting is left out, a person approves everything. The reason for the tier-1 rule: a forecast reported as the actual result does more harm than no story, so the highest-stakes stories always get a human check.
 - Publishing: one worker holds a publish lock, writes the post, reads it back to confirm it, and records it in a ledger.
 - Source-health and SLA alerts, secret redaction in logs, and pluggable sources, LLM providers and publishers.
 - 182 tests; CI on Python 3.11 to 3.13 runs tests, lint, an end-to-end dry run and secret scanning. Runs with Docker and Docker Compose, or under systemd.
+- Sample dry run (bundled sample data, offline rules provider, `newsdesk dry-run --samples --reset`): of 15 sample items, 3 tier-2 stories and 1 update published on their own, 3 tier-1 stories waited for a person, 7 were held with a reason and 1 duplicate was caught. Same result on every run. This is sample data, not production traffic.
 - Stack: Python, Claude API, SQLite or PostgreSQL, Docker, GitHub Actions, Telegram Bot API.
 - The problem it solves is one he knows from his News Editor role at MyTradingLand, covering FX and macro news. MyTradingLand did not use newsdesk.
 
