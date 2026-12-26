@@ -306,25 +306,27 @@
             <path data-wire="1" d="M30,16 L570,16" fill="none" stroke="var(--dag-edge)" stroke-width="1.2" />
             <g fill="none" stroke="var(--dag-idle)" stroke-width="1.4">
               <circle data-dot="1" cx="30" cy="16" r="5" />
-              <circle data-dot="1" cx="138" cy="16" r="5" />
-              <circle data-dot="1" cx="246" cy="16" r="5" />
-              <circle data-dot="1" cx="354" cy="16" r="5" />
-              <circle data-dot="1" cx="462" cy="16" r="5" />
+              <circle data-dot="1" cx="120" cy="16" r="5" />
+              <circle data-dot="1" cx="210" cy="16" r="5" />
+              <circle data-dot="1" cx="300" cy="16" r="5" />
+              <circle data-dot="1" cx="390" cy="16" r="5" />
+              <circle data-dot="1" cx="480" cy="16" r="5" />
               <circle data-dot="1" cx="570" cy="16" r="5" />
             </g>
             <g fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="0.6" text-anchor="middle">
-              <text data-dotlabel="1" x="30" y="46">POSTGRES</text>
-              <text data-dotlabel="1" x="138" y="46">AIRFLOW</text>
-              <text data-dotlabel="1" x="246" y="46">GCS</text>
-              <text data-dotlabel="1" x="354" y="46">DBT</text>
-              <text data-dotlabel="1" x="462" y="46">BIGQUERY</text>
+              <text data-dotlabel="1" x="30" y="46">APIS</text>
+              <text data-dotlabel="1" x="120" y="46">POSTGRES</text>
+              <text data-dotlabel="1" x="210" y="46">AIRFLOW</text>
+              <text data-dotlabel="1" x="300" y="46">GCS</text>
+              <text data-dotlabel="1" x="390" y="46">DBT</text>
+              <text data-dotlabel="1" x="480" y="46">BIGQUERY</text>
               <text data-dotlabel="1" x="570" y="46">METABASE</text>
             </g>
           </svg>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">30,000 seeded synthetic transactions &middot; 6-stage ELT on GCP</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">30,000 synthetic transactions &middot; 36 dbt tests &middot; 3 sources</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;justify-content:space-between">
-          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">PostgreSQL &rarr; Airflow &rarr; GCS &rarr; dbt &rarr; BigQuery &rarr; Metabase. Corridor-weighted synthetic transactions seed the warehouse; dbt models turn raw events into corridor-level views of rates, volumes and fees. Loads are idempotent, so a re-run is never a duplicate.</p>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">Airflow pulls official CBN rates from a REST API, parallel-market rates from a JSON API, and new transactions incrementally from PostgreSQL. dbt models them in BigQuery for Metabase. Two custom dbt tests catch inverted buy/sell rates; they flagged 35 bad rows in CBN&rsquo;s published archive. Ingestion checks fail any feed more than two days old. Loads are idempotent, so a re-run never duplicates data.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase">
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Airflow</span>
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">dbt</span>
@@ -433,6 +435,13 @@
       <h2 style="margin:0;font-size:clamp(22px,2.4vw,32px);line-height:1.1;font-weight:700;letter-spacing:-0.022em">Experience</h2>
     </div>
     <div data-stagger="80" style="margin-top:28px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
+      <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:4px 32px;border-top:1px solid var(--line);padding:18px 0">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);padding-top:3px">2021 &ndash; Present</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:16px;font-weight:600;letter-spacing:-0.01em">Freelance Developer &amp; Data Analyst</div>
+          <div style="color:var(--muted);font-size:14px;line-height:1.6;max-width:62ch">Client builds including a booking site with Paystack payments and a 17-test security suite, and an EdTech mobile app.</div>
+        </div>
+      </div>
       <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:4px 32px;border-top:1px solid var(--line);padding:18px 0">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);padding-top:3px">Now</div>
         <div style="display:flex;flex-direction:column;gap:6px">
