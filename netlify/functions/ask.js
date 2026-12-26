@@ -19,7 +19,6 @@ const MAX_QUESTION_CHARS = 300;
 const PER_IP_LIMIT = 3;
 const PER_IP_WINDOW_MS = 24 * 60 * 60 * 1000;
 const GLOBAL_DAILY_LIMIT = 150;
-const CONTACT = "chinedumsunday5@gmail.com";
 
 const PRODUCTION_ORIGINS = new Set(["https://chinedumsunday.com", "https://www.chinedumsunday.com"]);
 
@@ -27,23 +26,27 @@ export const config = { path: "/api/ask" };
 
 // ---- knowledge -------------------------------------------------------------
 
-// netlify.toml ships knowledge/ with the function (included_files). Locally and
-// in the deployed bundle the file sits at a different depth, so try both.
-function loadKnowledge() {
+// netlify.toml ships knowledge/ and index.html with the function
+// (included_files). Locally and in the deployed bundle they sit at a different
+// depth, so try both.
+function readSiteFile(rel) {
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const candidates = [
-    path.resolve(process.cwd(), "knowledge/about.md"),
-    path.resolve(here, "../../knowledge/about.md"),
-  ];
-  for (const file of candidates) {
+  for (const file of [path.resolve(process.cwd(), rel), path.resolve(here, "../..", rel)]) {
     try {
       return readFileSync(file, "utf8");
     } catch {}
   }
-  throw new Error("knowledge/about.md not found");
+  throw new Error(`${rel} not found`);
 }
 
-const KNOWLEDGE = loadKnowledge();
+// The contact email is defined once, in index.html's <meta name="contact-email">.
+const CONTACT = (() => {
+  const m = /<meta\s+name="contact-email"\s+content="([^"]+)"/.exec(readSiteFile("index.html"));
+  if (!m) throw new Error('index.html has no <meta name="contact-email">');
+  return m[1].trim();
+})();
+
+const KNOWLEDGE = readSiteFile("knowledge/about.md").replaceAll("{{CONTACT_EMAIL}}", CONTACT);
 
 const SYSTEM_PROMPT = `You are the assistant on Chinedum Sunday's portfolio website. Visitors are mostly hiring managers and recruiters.
 

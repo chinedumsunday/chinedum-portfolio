@@ -5,7 +5,7 @@ Sources: his CV (December 2026), his portfolio site chinedumsunday.com, and the 
 ## Summary
 
 - Full name: Chinedum Emmanuel Sunday.
-- Headline: Data Engineer · Real-time & Batch Pipelines · Blockchain Developer.
+- Headline on his site: Data Engineer · Real-time & Batch Pipelines. Tagline: "I build data pipelines you can trust at 3am."
 - Based in Abuja, Nigeria (WAT, UTC+1). Open to remote data engineering roles, working with teams anywhere.
 - Background: B.Sc. in Statistics, then a Professional Diploma in Data Engineering.
 - Builds pipelines end to end: real-time ingestion with LLM-assisted processing behind validation gates, and batch ELT on GCP with Airflow, dbt and BigQuery. Also builds on the Canton Network with DAML.
@@ -13,7 +13,7 @@ Sources: his CV (December 2026), his portfolio site chinedumsunday.com, and the 
 
 ## Contact
 
-- Email: chinedumsunday5@gmail.com (the best way to reach him)
+- Email: {{CONTACT_EMAIL}} (the best way to reach him)
 - Website: chinedumsunday.com (his CV can be downloaded there)
 - GitHub: github.com/chinedumsunday
 - LinkedIn: linkedin.com/in/chinedumsunday
@@ -52,19 +52,20 @@ Repository: github.com/chinedumsunday/newsdesk. MIT licence.
 - A real-time news pipeline with quality gates and human-in-the-loop approval. It is a generic open-source project; it is not described as running for any company.
 - Ingests RSS/Atom feeds, JSON APIs, official economic calendars and, optionally, X accounts.
 - Groups items from different sources about the same event into one story (cross-source event grouping and dedup).
-- An LLM (Claude, or an offline rules provider) drafts a headline and summary, and classifies and tiers the story.
+- An LLM (Claude, or an offline rules provider) drafts a headline and summary and flags market impact, impact level and category. Fixed, deterministic rules then assign each story's class and tier; the LLM does not decide the tier.
 - Quality gates check the draft against the source and the official calendar: figures, dates, names, quotes, regions and causes. Data stories are published only once an official calendar shows the release. Entity and date correction; boilerplate filtering.
-- Approval: anything that fails a check is held with a reason. Top-tier stories always need a person, through Telegram buttons, a dashboard or the CLI; lower tiers can be configured to auto-approve.
+- Approval: anything that fails a check is held with a reason. Top-tier stories always need a person, through Telegram buttons, a dashboard or the CLI; lower tiers can be configured to auto-approve. The reason: a forecast reported as the actual result does more harm than no story, so the highest-stakes stories always get a human check.
 - Publishing: one worker holds a publish lock, writes the post, reads it back to confirm it, and records it in a ledger.
 - Source-health and SLA alerts, secret redaction in logs, and pluggable sources, LLM providers and publishers.
 - 182 tests; CI on Python 3.11 to 3.13 runs tests, lint, an end-to-end dry run and secret scanning. Runs with Docker and Docker Compose, or under systemd.
 - Stack: Python, Claude API, SQLite or PostgreSQL, Docker, GitHub Actions, Telegram Bot API.
+- The problem it solves is one he knows from his News Editor role at MyTradingLand, covering FX and macro news. MyTradingLand did not use newsdesk.
 
 ### Due FX Analytics Platform (personal project, 2026)
 
 Repository: github.com/chinedumsunday/due-fx-analytics-platform.
 
-- A simulated Nigerian fintech remittance analytics platform, built end to end on GCP. "Due" is a simulated company; the transaction data comes from his own PostgreSQL transaction simulator (30,000 synthetic transactions).
+- A simulated Nigerian fintech remittance analytics platform, built end to end on GCP. "Due" is a simulated company; the transaction data comes from his own PostgreSQL transaction simulator (seeded with 30,000 synthetic transactions). The FX rates themselves are real..
 - Six-stage ELT: PostgreSQL → Airflow → GCS → dbt → BigQuery → Metabase.
 - Three ingestion patterns into a dimensional BigQuery warehouse: Central Bank of Nigeria official rates (REST API), a parallel-market rate source, and watermark-based incremental extraction of transactions from PostgreSQL.
 - 36 dbt tests that catch upstream problems such as mislabelled currency rows, inverted buy/sell rates and stale feeds.
@@ -79,6 +80,7 @@ Repository: github.com/chinedumsunday/Altschool-karatu-capsone-datatel-project.
 
 - Capstone project for AltSchool Africa's data engineering programme (Karatu 2025 cohort, third semester).
 - A 24-task Airflow DAG that ingests about 101,000 telecom records from PostgreSQL into BigQuery.
+- The source billing data contains about 30,000 deliberately duplicated transaction IDs; staging keeps exactly one row per transaction (the most recent).
 - Five stages: quality checks (nulls and duplicates are quarantined), incremental staging, per-customer aggregates recomputed only for customers active in the window, a BigQuery MERGE into the warehouse table, and a single daily DAG.
 - Idempotent throughout: running the same date window twice gives identical results. Date windows can be overridden to reprocess historical days.
 - The whole local stack runs in Docker Compose (Airflow with CeleryExecutor, PostgreSQL, Redis); BigQuery is the cloud warehouse.

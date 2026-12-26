@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source for /og-image.png (1200×630). To regenerate after editing, from the repo root:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=1200,630 --virtual-time-budget=4000 --screenshot=og-image.png og/card.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; box-sizing: border-box; padding: 72px 80px 0;
+    background: radial-gradient(120% 90% at 50% 38%, #161312 0%, #0F0D0C 55%, #0A0908 100%);
+    color: #F2F2F2; font-family: 'Archivo', Helvetica, sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  .kicker { font: 500 19px/1 'JetBrains Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #BDF26D; }
+  h1 { margin: 26px 0 0; font-size: 96px; line-height: 1; font-weight: 900; letter-spacing: -0.035em; }
+  .tag { margin-top: 34px; max-width: 560px; font-size: 32px; line-height: 1.22; font-weight: 700; letter-spacing: -0.02em; }
+  .grid { position: absolute; right: 80px; top: 330px; display: grid; grid-template-columns: repeat(12, 17px); gap: 6px; }
+  .grid i { width: 17px; height: 17px; border: 1px solid #BDF26D; background: rgba(189,242,109,0.28); box-sizing: border-box; }
+  .grid i.off { background: rgba(189,242,109,0.12); }
+  .foot {
+    position: absolute; left: 80px; right: 80px; bottom: 72px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex; justify-content: space-between; font: 400 19px/1 'JetBrains Mono', monospace; letter-spacing: 0.2em;
+    text-transform: uppercase; color: #8B8C64;
+  }
+</style>
+</head>
+<body>
+  <div class="kicker">Data Engineer · Real-time &amp; Batch Pipelines</div>
+  <h1>Chinedum Sunday</h1>
+  <div class="tag">I build data pipelines<br>you can trust at 3am.</div>
+  <div class="grid" id="grid" aria-hidden="true"></div>
+  <div class="foot"><span>chinedumsunday.com</span><span>Abuja · Open to remote roles</span></div>
+  <script>
+    var g = document.getElementById("grid"), off = [7, 19, 30, 44, 53];
+    for (var k = 0; k < 60; k++) { var i = document.createElement("i"); if (off.indexOf(k) >= 0) i.className = "off"; g.appendChild(i); }
+  </script>
+</body>
+</html>

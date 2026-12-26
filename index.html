@@ -66,13 +66,41 @@
 <meta property="og:image" content="https://chinedumsunday.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Chinedum Sunday — Data Engineer · Real-time &amp; Batch Pipelines · Blockchain Developer">
+<meta property="og:image:alt" content="Chinedum Sunday — Data Engineer · Real-time &amp; Batch Pipelines. I build data pipelines you can trust at 3am.">
+<meta name="twitter:image:alt" content="Chinedum Sunday — Data Engineer · Real-time &amp; Batch Pipelines. I build data pipelines you can trust at 3am.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chinedum Sunday — Data Engineer · Real-time &amp; Batch Pipelines">
 <meta name="twitter:description" content="Data engineer in Abuja, open to remote roles. Real-time pipelines with LLM classification, quality gates and human approval; batch ELT on GCP with Airflow, dbt and BigQuery.">
 <meta name="twitter:creator" content="@chinedum_e_s">
 <meta name="twitter:image" content="https://chinedumsunday.com/og-image.png">
+
+<!-- Contact email: the only place it is defined. The page, the chat widget and
+     the assistant (netlify/functions/ask.js, which reads this file) all use it. -->
+<meta name="contact-email" content="chinedumsunday5@gmail.com">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Chinedum Sunday",
+  "jobTitle": "Data Engineer",
+  "url": "https://chinedumsunday.com/",
+  "image": "https://chinedumsunday.com/portrait.jpeg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Abuja", "addressCountry": "NG" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Nigeria, Nsukka" },
+    { "@type": "EducationalOrganization", "name": "AltSchool Africa" }
+  ],
+  "knowsAbout": ["Data engineering", "Python", "SQL", "Apache Airflow", "dbt", "BigQuery"],
+  "sameAs": [
+    "https://github.com/chinedumsunday",
+    "https://www.linkedin.com/in/chinedumsunday",
+    "https://x.com/chinedum_e_s",
+    "https://x.com/blocknedu"
+  ]
+}
+</script>
 
 <script src="./support.js"></script>
 </head>
@@ -122,18 +150,18 @@
   <nav style="position:sticky;top:0;z-index:20;padding:14px 5vw;border-bottom:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(10px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)">
     <div ref="{{ progress }}" style="position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--accent);opacity:0.7;transform:scaleX(0);transform-origin:left center"></div>
     <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px">
-      <a href="#top" style="color:var(--fg)">Chinedum Sunday</a>
+      <a href="#top" style="color:var(--fg);white-space:nowrap">Chinedum Sunday</a>
       <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;gap:28px">
-          <a data-wipe="1" href="#experience" style="color:var(--muted)">Experience</a>
           <a data-wipe="1" href="#work" style="color:var(--muted)">Work</a>
+          <a data-wipe="1" href="#experience" style="color:var(--muted)">Experience</a>
           <a data-wipe="1" href="#about" style="color:var(--muted)">About</a>
           <a data-wipe="1" href="#contact" style="color:var(--muted)">Contact</a>
         </div>
         <div style="display:flex;align-items:center;gap:24px">
-          <span ref="{{ clockWide }}" style="letter-spacing:0.1em;white-space:nowrap">WAT</span>
+          <span ref="{{ clockWide }}" class="nav-clock" style="letter-spacing:0.1em;white-space:nowrap">WAT</span>
           <button type="button" onClick="{{ toggleTheme }}" aria-label="Switch between light and dark theme" title="Switch theme" style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1;color:var(--muted);background:none;border:1px solid var(--line-3);padding:7px 10px;cursor:pointer;transition:color 200ms ease-out,border-color 200ms ease-out" style-hover="color:var(--accent);border-color:var(--accent)">&#9680;</button>
-          <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border:1px solid var(--line-3);padding:7px 12px" style-hover="color:var(--accent);border-color:var(--accent)">CV &darr;</a>
+          <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border:1px solid var(--line-3);padding:7px 12px;white-space:nowrap" style-hover="color:var(--accent);border-color:var(--accent)">CV &darr;</a>
         </div>
       </sc-if>
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
@@ -146,8 +174,8 @@
   </nav>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:sticky;top:47px;z-index:19;display:flex;flex-direction:column;gap:18px;padding:22px 5vw;border-bottom:1px solid var(--line);background:var(--menu-bg);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase">
-      <a href="#experience" onClick="{{ toggleMenu }}">Experience</a>
       <a href="#work" onClick="{{ toggleMenu }}">Work</a>
+      <a href="#experience" onClick="{{ toggleMenu }}">Experience</a>
       <a href="#about" onClick="{{ toggleMenu }}">About</a>
       <a href="#contact" onClick="{{ toggleMenu }}">Contact</a>
       <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--accent)">CV &darr;</a>
@@ -160,8 +188,8 @@
     <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:{{ heroStack }}">
       <div data-hero="0" style="animation:heroLine 500ms ease-out 0ms both;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);line-height:1.6">Data Engineer &middot; Real-time &amp; Batch Pipelines</div>
       <h1 style="margin:0;font-size:clamp(32px,4.4vw,64px);line-height:1.0;font-weight:900;letter-spacing:-0.032em;max-width:22ch;text-wrap:balance">
-        <span data-hero="1" style="display:block;animation:heroLine 500ms ease-out 0ms both">I build pipelines that run</span>
-        <span data-hero="2" style="display:block;animation:heroLine 500ms ease-out 80ms both">when nobody&rsquo;s watching.</span>
+        <span data-hero="1" style="display:block;animation:heroLine 500ms ease-out 0ms both">I build data pipelines</span>
+        <span data-hero="2" style="display:block;animation:heroLine 500ms ease-out 80ms both">you can trust at 3am.</span>
       </h1>
       <p data-hero="3" style="margin:0;animation:heroLine 500ms ease-out 160ms both;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--fg);max-width:62ch">Real-time pipelines with LLM classification, quality gates and human approval. Batch ELT on GCP with <strong style="font-weight:700;color:var(--accent)">Airflow, dbt and BigQuery</strong>.</p>
       <div data-hero="4" style="animation:heroLine 500ms ease-out 220ms both;display:flex;flex-wrap:wrap;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase">
@@ -183,33 +211,6 @@
     </div>
     </div>
   </header>
-
-    <section id="experience" data-screen-label="Experience" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:90px 5vw">
-    <div class="wrap">
-    <div data-reveal="1">
-      <h2 style="margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.05;font-weight:800;letter-spacing:-0.028em;max-width:24ch">Experience</h2>
-    </div>
-    <div data-stagger="80" style="margin-top:56px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
-      <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:8px 32px;border-top:1px solid var(--line);padding:30px 0">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);padding-top:5px">Now</div>
-        <div style="display:flex;flex-direction:column;gap:9px">
-          <div style="font-size:19px;font-weight:700;letter-spacing:-0.016em">Community Moderator <span style="color:var(--muted);font-weight:400">&middot; Cantor8 (Canton Network)</span></div>
-          <div style="color:var(--muted);font-size:15px;line-height:1.6;max-width:62ch">Moderate the developer and user community for a Canton Network ecosystem project. Where the DAML work started.</div>
-        </div>
-      </div>
-      <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:8px 32px;border-top:1px solid var(--line);padding:30px 0">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);padding-top:5px">2026</div>
-        <div style="display:flex;flex-direction:column;gap:9px">
-          <div style="font-size:19px;font-weight:700;letter-spacing:-0.016em">News Editor <span style="color:var(--muted);font-weight:400">&middot; MyTradingLand</span></div>
-          <div style="color:var(--muted);font-size:15px;line-height:1.6;max-width:62ch">Covered FX and macro news for a markets publication: central-bank decisions, data releases and other market-moving events, written to deadline where speed and accuracy both counted.</div>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">
-      <a data-wipe="1" href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border-bottom:1px solid var(--line-3);padding-bottom:5px">Full CV &darr;</a>
-    </div>
-    </div>
-  </section>
 
   <section id="work" data-screen-label="Selected work" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:90px 5vw">
     <div class="wrap">
@@ -238,8 +239,8 @@
             <g fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="0.6" text-anchor="middle">
               <text data-dotlabel="1" x="30" y="46">INGEST</text>
               <text data-dotlabel="1" x="138" y="46">GROUP</text>
-              <text data-dotlabel="1" x="246" y="46">VERIFY</text>
-              <text data-dotlabel="1" x="354" y="46">CLASSIFY</text>
+              <text data-dotlabel="1" x="246" y="46">DRAFT</text>
+              <text data-dotlabel="1" x="354" y="46">VERIFY</text>
               <text data-dotlabel="1" x="462" y="46">APPROVE</text>
               <text data-dotlabel="1" x="570" y="46">PUBLISH</text>
             </g>
@@ -247,7 +248,7 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">182 tests &middot; CI on Python 3.11&ndash;3.13 &middot; Docker &middot; MIT licensed</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;justify-content:space-between">
-          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">Ingests RSS, JSON APIs, X and official economic calendars. Every story is grouped and deduplicated across sources, verified against official data, corrected and filtered, then classified and tiered by Claude. A person approves it in Telegram before a locked, read-back publish. Source-health and SLA alerts throughout.</p>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">Ingests RSS, JSON APIs, X and official economic calendars, and publishes market news only after it has been checked and approved.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase">
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Python</span>
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Claude API</span>
@@ -255,6 +256,36 @@
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Docker</span>
             <a href="https://github.com/chinedumsunday/newsdesk" target="_blank" rel="noopener" style="margin-left:auto;color:var(--muted);display:inline-flex;gap:8px;align-items:center">Source <span data-arrow="1" style="display:inline-block;transition:transform 200ms ease-out">&#8599;</span></a>
           </div>
+        </div>
+        <div class="case-grid" style="grid-column:1/-1;gap:28px 40px;border-top:1px solid var(--line);padding-top:32px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <h4 style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)">Problem</h4>
+            <p style="margin:0;color:var(--muted);font-size:15px;line-height:1.65">Market news arrives from many sources at once, with duplicates and errors. Central-bank decisions and data releases move prices within seconds, so a desk has to be fast and right.</p>
+            <p style="margin:0;color:var(--muted);font-size:15px;line-height:1.65">I know the problem first-hand from covering FX and macro news as a News Editor at MyTradingLand.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <h4 style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)">Key decisions</h4>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+              <li style="position:relative;padding-left:16px;color:var(--muted);font-size:15px;line-height:1.6"><span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--accent)">&middot;</span><strong style="color:var(--fg);font-weight:600">Group first.</strong> Items about the same event share an event key, so ten wire headlines about one rate decision become one story with updates.</li>
+              <li style="position:relative;padding-left:16px;color:var(--muted);font-size:15px;line-height:1.6"><span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--accent)">&middot;</span><strong style="color:var(--fg);font-weight:600">Verify against official data.</strong> A data story is published only when the official calendar shows the release, and every figure, quote and region in a headline must appear in the source.</li>
+              <li style="position:relative;padding-left:16px;color:var(--muted);font-size:15px;line-height:1.6"><span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--accent)">&middot;</span><strong style="color:var(--fg);font-weight:600">Claude drafts, rules decide.</strong> Claude writes the headline and summary and flags market impact. Fixed rules assign the class and tier.</li>
+              <li style="position:relative;padding-left:16px;color:var(--muted);font-size:15px;line-height:1.6"><span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--accent)">&middot;</span><strong style="color:var(--fg);font-weight:600">A person approves top-tier stories.</strong> A forecast reported as the actual result does more harm than no story, so tier-1 stories always go to a person in Telegram. Anything that fails a check is held with its reason.</li>
+              <li style="position:relative;padding-left:16px;color:var(--muted);font-size:15px;line-height:1.6"><span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--accent)">&middot;</span><strong style="color:var(--fg);font-weight:600">Locked, read-back publish.</strong> One worker holds the publish lock, and a post only counts once it has been read back from the site.</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <h4 style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)">Result</h4>
+            <p style="margin:0;color:var(--muted);font-size:15px;line-height:1.65">182 tests. CI on Python 3.11, 3.12 and 3.13 runs lint, the test suite, an end-to-end dry run and secret scanning on every push.</p>
+            <p style="margin:0;color:var(--muted);font-size:15px;line-height:1.65">Runs with Docker Compose or under systemd. Open source under the MIT licence.</p>
+          </div>
+        </div>
+        <div class="fig-grid" style="grid-column:1/-1;gap:24px 40px">
+          <figure data-evidence="1" style="margin:0;display:flex;flex-direction:column;gap:12px">
+            <button type="button" class="zoom" data-zoom="images/work/newsdesk-review-queue.webp" data-zoom-w="1280" data-zoom-h="760" aria-label="Open full size: newsdesk review dashboard">
+              <img src="images/work/newsdesk-review-queue-1120.webp" width="1120" height="665" loading="lazy" decoding="async" alt="newsdesk review dashboard listing held stories. Each card names the check that held it, such as an unverified calendar release, an unknown central-bank official or a story too old to publish, with a one-line reason." />
+            </button>
+            <figcaption class="evidence-cap">Review dashboard from a dry run on the bundled sample feeds. Every held story shows the check that stopped it and why, so nothing is dropped silently.</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -284,10 +315,10 @@
               <text data-dotlabel="1" x="570" y="46">METABASE</text>
             </g>
           </svg>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">30,000 synthetic transactions &middot; 6-stage ELT on GCP</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">30,000 seeded synthetic transactions &middot; 6-stage ELT on GCP</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;justify-content:space-between">
-          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">PostgreSQL &rarr; Airflow &rarr; GCS &rarr; dbt &rarr; BigQuery &rarr; Metabase. Corridor-weighted synthetic transactions seed the warehouse; dbt models turn raw events into FX corridor margins analysts can query. Loads are idempotent, so a re-run is never a duplicate.</p>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">PostgreSQL &rarr; Airflow &rarr; GCS &rarr; dbt &rarr; BigQuery &rarr; Metabase. Corridor-weighted synthetic transactions seed the warehouse; dbt models turn raw events into corridor-level views of rates, volumes and fees. Loads are idempotent, so a re-run is never a duplicate.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase">
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Airflow</span>
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">dbt</span>
@@ -295,6 +326,20 @@
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">GCS</span>
             <a href="https://github.com/chinedumsunday/due-fx-analytics-platform" target="_blank" rel="noopener" style="margin-left:auto;color:var(--muted);display:inline-flex;gap:8px;align-items:center">Source <span data-arrow="1" style="display:inline-block;transition:transform 200ms ease-out">&#8599;</span></a>
           </div>
+        </div>
+        <div class="fig-grid" style="grid-column:1/-1;gap:24px 40px">
+          <figure data-evidence="1" style="margin:0;display:flex;flex-direction:column;gap:12px">
+            <button type="button" class="zoom" data-zoom="images/work/duefx-pricing-dashboard.webp" data-zoom-w="2000" data-zoom-h="1559" aria-label="Open full size: Due FX pricing dashboard">
+              <img src="images/work/duefx-pricing-dashboard-1120.webp" width="1120" height="873" loading="lazy" decoding="async" alt="Metabase pricing dashboard with four line charts comparing official CBN and parallel-market buy rates for AED, EUR, GBP and USD, above a spread table and a table of current rates by corridor." />
+            </button>
+            <figcaption class="evidence-cap">Metabase pricing dashboard: official CBN rates against parallel-market rates for four currencies, with the daily spread. The rates are real; the transactions elsewhere in the project are simulated.</figcaption>
+          </figure>
+          <figure data-evidence="1" style="margin:0;display:flex;flex-direction:column;gap:12px">
+            <button type="button" class="zoom" data-zoom="images/work/duefx-architecture.webp" data-zoom-w="2000" data-zoom-h="763" aria-label="Open full size: Due FX architecture diagram">
+              <img src="images/work/duefx-architecture-1120.webp" width="1120" height="428" loading="lazy" decoding="async" alt="Architecture diagram. The CBN rates API, a parallel-market source and PostgreSQL feed three Airflow DAGs that land raw files in GCS. dbt builds raw, staging and mart layers in BigQuery, Metabase serves Executive, Pricing and Operations dashboards, and Cloud Monitoring and Grafana send alerts to Telegram." />
+            </button>
+            <figcaption class="evidence-cap">Architecture: three Airflow ingestion DAGs land raw data in GCS, dbt builds staging and mart models in BigQuery, Metabase serves three dashboards, and pipeline alerts go to Telegram.</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -323,7 +368,7 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.6;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:-8px">101,000 records &middot; 24-task Airflow DAG</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;justify-content:space-between">
-          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">A 24-task Airflow DAG ingests telecom usage data and lands it in BigQuery through idempotent MERGE loads. Task-level retries and dependency ordering mean a partial failure resumes rather than restarts.</p>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:60ch">A 24-task Airflow DAG runs quality checks that quarantine null and duplicate rows, cuts about 30,000 duplicate transaction IDs down to one row each, and merges the result into BigQuery. Every step is idempotent, so a re-run never duplicates data.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase">
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">Airflow</span>
             <span style="border:1px solid var(--line-2);padding:6px 10px;transition:border-color 200ms ease-out" style-hover="border-color:var(--line-strong)">BigQuery</span>
@@ -343,31 +388,23 @@
       <h2 style="margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.05;font-weight:800;letter-spacing:-0.028em;max-width:24ch">More work</h2>
     </div>
     <ul style="list-style:none;margin:56px 0 0;padding:0;border-bottom:1px solid var(--line)">
-      <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
-        <a href="https://github.com/chinedumsunday/coingecko_pipeline" target="_blank" rel="noopener" style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg);width:fit-content">CoinGecko pipeline <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
-        <div style="color:var(--muted);font-size:15px;line-height:1.55">Crypto market data, with rate limiting and validation.</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Python ETL</div>
-      </li>
-      <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
-        <a href="https://github.com/chinedumsunday/youtube_pipeline" target="_blank" rel="noopener" style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg);width:fit-content">YouTube pipeline <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
-        <div style="color:var(--muted);font-size:15px;line-height:1.55">Trending video statistics from the YouTube Data API into SQLite.</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Python ETL</div>
-      </li>
-      <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
-        <a href="https://github.com/chinedumsunday/weather_pipeline" target="_blank" rel="noopener" style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg);width:fit-content">Weather pipeline <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
-        <div style="color:var(--muted);font-size:15px;line-height:1.55">Geocoding plus current weather from OpenWeatherMap, with quality checks.</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Python ETL</div>
-      </li>
-      <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
-        <a href="https://github.com/chinedumsunday/countries_pipeline" target="_blank" rel="noopener" style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg);width:fit-content">Countries pipeline <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
-        <div style="color:var(--muted);font-size:15px;line-height:1.55">REST Countries data normalised with pandas, quality-checked and logged at every stage.</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Python ETL</div>
-      </li>
-      <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
-        <a href="https://github.com/chinedumsunday/financial-reconciliation-pipeline" target="_blank" rel="noopener" style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg);width:fit-content">Financial reconciliation <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
-        <div style="color:var(--muted);font-size:15px;line-height:1.55">Messy multi-provider payment logs cleaned and reconciled against bank settlements in SQL.</div>
+      <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:26px 0 26px 16px;border-top:1px solid var(--line);border-left:2px solid var(--accent);background:var(--wash)">
+        <a href="https://github.com/chinedumsunday/financial-reconciliation-pipeline" target="_blank" rel="noopener" style="font-size:19px;font-weight:800;letter-spacing:-0.014em;color:var(--fg);width:fit-content">Financial reconciliation <span style="font-size:11px;color:var(--muted)">&#8599;</span></a>
+        <div style="color:var(--fg);font-size:15px;line-height:1.55">Messy multi-provider payment logs cleaned and reconciled against bank settlements in SQL.</div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">SQL &middot; MongoDB</div>
       </li>
+      <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
+        <div style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg)">Python ETL practice</div>
+        <div style="color:var(--muted);font-size:15px;line-height:1.55">Four small API-to-file pipelines in Python and pandas: crypto market data, YouTube trending statistics, weather and country data.
+          <span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:6px"><a href="https://github.com/chinedumsunday/coingecko_pipeline" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">CoinGecko &#8599;</a><span aria-hidden="true" style="color:var(--line-strong)">/</span><a href="https://github.com/chinedumsunday/youtube_pipeline" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">YouTube &#8599;</a><span aria-hidden="true" style="color:var(--line-strong)">/</span><a href="https://github.com/chinedumsunday/weather_pipeline" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Weather &#8599;</a><span aria-hidden="true" style="color:var(--line-strong)">/</span><a href="https://github.com/chinedumsunday/countries_pipeline" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap" style-hover="color:var(--accent)">Countries &#8599;</a></span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Python ETL</div>
+      </li>
+    </ul>
+    <div data-reveal="1" style="margin-top:44px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px">
+      <h3 style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)">Web3</h3>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">Updates on X: <a data-wipe="1" href="https://x.com/blocknedu" target="_blank" rel="noopener" style="color:var(--fg)">@blocknedu</a></div>
+    </div>
+    <ul style="list-style:none;margin:14px 0 0;padding:0;border-bottom:1px solid var(--line)">
       <li data-reveal="1" style="display:grid;grid-template-columns:{{ listCols }};gap:6px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)">
         <div style="font-size:17px;font-weight:700;letter-spacing:-0.012em;color:var(--fg)">Canton / DAML apps</div>
         <div style="color:var(--muted);font-size:15px;line-height:1.55">Marketplace, Treasury and Loyalty: full-stack DAML apps on a local Canton node, with rules enforced in the contract.
@@ -381,7 +418,33 @@
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Starknet &middot; Cairo</div>
       </li>
     </ul>
-    <div style="margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">Web3 updates on X: <a data-wipe="1" href="https://x.com/blocknedu" target="_blank" rel="noopener" style="color:var(--fg)">@blocknedu</a></div>
+    </div>
+  </section>
+
+  <section id="experience" data-screen-label="Experience" style="position:relative;z-index:1;border-top:1px solid var(--line);padding:64px 5vw">
+    <div class="wrap">
+    <div data-reveal="1">
+      <h2 style="margin:0;font-size:clamp(22px,2.4vw,32px);line-height:1.1;font-weight:700;letter-spacing:-0.022em">Experience</h2>
+    </div>
+    <div data-stagger="80" style="margin-top:28px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
+      <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:4px 32px;border-top:1px solid var(--line);padding:18px 0">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);padding-top:3px">Now</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:16px;font-weight:600;letter-spacing:-0.01em">Community Moderator <span style="color:var(--muted);font-weight:400">&middot; Cantor8 (Canton Network)</span></div>
+          <div style="color:var(--muted);font-size:14px;line-height:1.6;max-width:62ch">Moderate the developer and user community for a Canton Network ecosystem project. Where the DAML work started.</div>
+        </div>
+      </div>
+      <div data-reveal="1" style="display:grid;grid-template-columns:{{ expCols }};gap:4px 32px;border-top:1px solid var(--line);padding:18px 0">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);padding-top:3px">2026</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:16px;font-weight:600;letter-spacing:-0.01em">News Editor <span style="color:var(--muted);font-weight:400">&middot; MyTradingLand</span></div>
+          <div style="color:var(--muted);font-size:14px;line-height:1.6;max-width:62ch">Covered FX and macro news for a markets publication: central-bank decisions, data releases and other market-moving events, written to deadline where speed and accuracy both counted.</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">
+      <a data-wipe="1" href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border-bottom:1px solid var(--line-3);padding-bottom:5px">Full CV &darr;</a>
+    </div>
     </div>
   </section>
 
@@ -403,7 +466,7 @@
         </div>
       </div>
       <div data-reveal="1" style="display:flex;flex-direction:column;gap:28px">
-        <p style="margin:0;color:var(--fg);font-size:17px;line-height:1.7;max-width:58ch">I came to data engineering from statistics, which is why I care less about the dashboard and more about whether the number behind it can be trusted at 3am. I build pipelines that are boring on purpose: idempotent, observable, and easy for the next person to read.</p>
+        <p style="margin:0;color:var(--fg);font-size:17px;line-height:1.7;max-width:58ch">I came to data engineering from statistics, so I care less about the dashboard and more about whether the number behind it is right. I build pipelines that are boring on purpose: idempotent, observable, and easy for the next person to read.</p>
         <p style="margin:0;color:var(--muted);font-size:17px;line-height:1.7;max-width:58ch">I&rsquo;m in Abuja and work with teams anywhere.</p>
         <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:24px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:var(--muted);line-height:1.5">
           <div>B.Sc. Statistics &mdash; University of Nigeria, Nsukka</div>
@@ -420,7 +483,7 @@
     <div data-reveal="1" style="position:relative">
       <h2 style="margin:0;font-size:clamp(30px,4.4vw,64px);line-height:1.0;font-weight:900;letter-spacing:-0.032em">Say hello</h2>
       <div style="margin-top:48px;display:flex;flex-direction:column;gap:32px">
-        <a href="mailto:chinedumsunday5@gmail.com" style="font-size:clamp(20px,2.6vw,38px);letter-spacing:-0.02em;color:var(--accent);width:fit-content;border-bottom:1px solid var(--line-2);padding-bottom:8px;transition:border-color 200ms ease-out" style-hover="border-bottom-color:var(--accent)">chinedumsunday5@gmail.com</a>
+        <a ref="{{ emailRef }}" href="#contact" style="font-size:clamp(20px,2.6vw,38px);letter-spacing:-0.02em;color:var(--accent);width:fit-content;border-bottom:1px solid var(--line-2);padding-bottom:8px;transition:border-color 200ms ease-out" style-hover="border-bottom-color:var(--accent)">Email me</a>
         <div style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">
           <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border:1px solid var(--line-3);padding:10px 16px;transition:color 200ms ease-out,border-color 200ms ease-out" style-hover="color:var(--accent);border-color:var(--accent)">Download CV &darr;</a>
           <a data-wipe="1" href="tel:+2349127966144" style="color:var(--muted)">+234 912 796 6144</a>
@@ -452,6 +515,7 @@ class Component extends DCLogic {
     this.clockWide = React.createRef();
     this.clockNarrow = React.createRef();
     this.yearRef = React.createRef();
+    this.emailRef = React.createRef();
     this.clockText = "";
     this.pending = [];
   }
@@ -490,6 +554,7 @@ class Component extends DCLogic {
       clockWide: this.clockWide,
       clockNarrow: this.clockNarrow,
       yearRef: this.yearRef,
+      emailRef: this.emailRef,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       toggleTheme: () => this.toggleTheme()
     };
@@ -498,6 +563,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.tick();
     this.paintYear();
+    this.paintEmail();
     this.timer = setInterval(() => this.tick(), 1000);
     this.mq = window.matchMedia("(max-width: 760px)");
     this.syncMq = () => this.setState({ wide: !this.mq.matches, narrow: this.mq.matches, menuOpen: false });
@@ -512,6 +578,17 @@ class Component extends DCLogic {
   componentDidUpdate() {
     this.paintClock();
     this.paintYear();
+    this.paintEmail();
+  }
+
+  // The address lives in <meta name="contact-email"> so it is defined once.
+  paintEmail() {
+    const a = this.emailRef.current;
+    const meta = document.querySelector('meta[name="contact-email"]');
+    const email = meta ? meta.content.trim() : "";
+    if (!a || !email) return;
+    a.href = "mailto:" + email;
+    a.textContent = email;
   }
 
   componentWillUnmount() {
@@ -635,6 +712,95 @@ class Component extends DCLogic {
 }
 </script>
 
+<!-- Project evidence: case-study grid, captioned images and a full-size viewer.
+     Global CSS and a delegated listener, so they work with whatever the
+     component renders. An image that fails to load hides its whole figure. -->
+<style>
+  .case-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr); }
+  .fig-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
+  @media (max-width: 1024px) { .case-grid { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 760px) { .fig-grid { grid-template-columns: minmax(0,1fr); } }
+  .zoom {
+    display: block; width: 100%; padding: 0; margin: 0; border: 1px solid var(--line-2); border-radius: 0;
+    background: var(--bg); cursor: zoom-in; position: relative; transition: border-color 200ms ease-out;
+  }
+  .zoom img { display: block; width: 100%; height: auto; }
+  .zoom::after {
+    content: "Full size ↗"; position: absolute; right: 8px; bottom: 8px; padding: 4px 8px;
+    background: var(--menu-bg); color: var(--fg); border: 1px solid var(--line-3);
+    font: 500 10px/1.2 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0; transition: opacity 200ms ease-out;
+  }
+  .zoom:hover { border-color: var(--line-strong); }
+  .zoom:hover::after, .zoom:focus-visible::after { opacity: 1; }
+  .zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (min-width: 761px) and (max-width: 1024px) { .nav-clock { display: none; } }
+  .fig-grid[hidden], figure[data-evidence][hidden] { display: none !important; }
+  .evidence-cap { color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 62ch; }
+  .lightbox {
+    width: min(96vw, 1600px); max-width: none; max-height: 94vh; padding: 0; margin: auto;
+    border: 1px solid var(--line-3); border-radius: 0; background: var(--bg); color: var(--fg);
+  }
+  .lightbox::backdrop { background: rgba(0,0,0,0.78); }
+  .lightbox-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 14px;
+    border-bottom: 1px solid var(--line); font: 400 11px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.08em; color: var(--muted);
+  }
+  .lightbox-close {
+    flex: none; padding: 6px 12px; border: 1px solid var(--line-3); border-radius: 0; background: none; color: var(--fg);
+    cursor: pointer; font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .lightbox-close:hover { border-color: var(--line-strong); }
+  .lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lightbox-body { overflow: auto; max-height: calc(94vh - 52px); }
+  .lightbox-body img { display: block; width: 100%; height: auto; }
+  /* Keyboard focus on the page's own links and buttons. */
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+<dialog class="lightbox" id="lightbox" aria-label="Full-size image">
+  <div class="lightbox-bar">
+    <span id="lightbox-cap"></span>
+    <button type="button" class="lightbox-close" id="lightbox-close">Close ✕</button>
+  </div>
+  <div class="lightbox-body"><img id="lightbox-img" alt=""></div>
+</dialog>
+<script>
+(function () {
+  var box = document.getElementById("lightbox"), img = document.getElementById("lightbox-img"),
+      cap = document.getElementById("lightbox-cap"), opener = null;
+  if (!box || typeof box.showModal !== "function") return;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".zoom");
+    if (!btn) return;
+    var thumb = btn.querySelector("img");
+    opener = btn;
+    img.src = btn.getAttribute("data-zoom");
+    img.width = Number(btn.getAttribute("data-zoom-w")) || 0;
+    img.height = Number(btn.getAttribute("data-zoom-h")) || 0;
+    img.alt = thumb ? thumb.alt : "";
+    var fig = btn.closest("figure"), fc = fig && fig.querySelector("figcaption");
+    cap.textContent = fc ? fc.textContent : "";
+    box.showModal();
+    document.getElementById("lightbox-close").focus();
+  });
+  document.getElementById("lightbox-close").addEventListener("click", function () { box.close(); });
+  box.addEventListener("click", function (e) { if (e.target === box) box.close(); }); // backdrop
+  box.addEventListener("close", function () {
+    img.removeAttribute("src");
+    if (opener) opener.focus();
+    opener = null;
+  });
+  // A missing evidence image renders nothing: hide its figure (and its row, if empty).
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "IMG" || !t.closest("figure[data-evidence]")) return;
+    var fig = t.closest("figure"), row = fig.parentElement;
+    fig.hidden = true;
+    if (row && !row.querySelector("figure[data-evidence]:not([hidden])")) row.hidden = true;
+  }, true);
+})();
+</script>
+
 <!-- "Ask about me" assistant. Plain HTML/JS outside the component so it can't
      disturb the page; answers come from /api/ask (netlify/functions/ask.js),
      which also enforces the limits. The counter here only mirrors the server. -->
@@ -731,7 +897,8 @@ class Component extends DCLogic {
 </div>
 <script>
 (function () {
-  var LIMIT = 3, MAX = 300, EMAIL = "chinedumsunday5@gmail.com", KEY = "ask-left";
+  var meta = document.querySelector('meta[name="contact-email"]');
+  var LIMIT = 3, MAX = 300, EMAIL = meta ? meta.content.trim() : "", KEY = "ask-left";
   var $ = function (id) { return document.getElementById(id); };
   var openBtn = $("ask-open"), panel = $("ask-panel"), log = $("ask-log"), chips = $("ask-chips"),
       form = $("ask-form"), input = $("ask-input"), send = $("ask-send"), left = $("ask-left"), count = $("ask-count");
