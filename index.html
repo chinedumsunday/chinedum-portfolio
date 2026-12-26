@@ -281,6 +281,12 @@
         </div>
         <div class="fig-grid" style="grid-column:1/-1;gap:24px 40px">
           <figure data-evidence="1" style="margin:0;display:flex;flex-direction:column;gap:12px">
+            <button type="button" class="zoom" data-zoom="images/work/newsdesk-approval.webp" data-zoom-w="2000" data-zoom-h="829" aria-label="Open full size: newsdesk approval view">
+              <img src="images/work/newsdesk-approval-1120.webp" width="1120" height="464" loading="lazy" decoding="async" alt="newsdesk approval view. Three tier-1 stories wait for a person. The selected US inflation story has Approve and Reject buttons and a decision trail showing it was verified against a calendar event before being sent for approval." />
+            </button>
+            <figcaption class="evidence-cap">Approval view from a dry run on the bundled sample feeds. A tier-1 inflation story waits for a person, and its decision trail shows it was checked against the official calendar first.</figcaption>
+          </figure>
+          <figure data-evidence="1" style="margin:0;display:flex;flex-direction:column;gap:12px">
             <button type="button" class="zoom" data-zoom="images/work/newsdesk-review-queue.webp" data-zoom-w="1280" data-zoom-h="760" aria-label="Open full size: newsdesk review dashboard">
               <img src="images/work/newsdesk-review-queue-1120.webp" width="1120" height="665" loading="lazy" decoding="async" alt="newsdesk review dashboard listing held stories. Each card names the check that held it, such as an unverified calendar release, an unknown central-bank official or a story too old to publish, with a one-line reason." />
             </button>
@@ -335,10 +341,10 @@
             <figcaption class="evidence-cap">Metabase pricing dashboard: official CBN rates against parallel-market rates for four currencies, with the daily spread. The rates are real; the transactions elsewhere in the project are simulated.</figcaption>
           </figure>
           <figure data-evidence="1" style="margin:0;display:flex;flex-direction:column;gap:12px">
-            <button type="button" class="zoom" data-zoom="images/work/duefx-architecture.webp" data-zoom-w="2000" data-zoom-h="763" aria-label="Open full size: Due FX architecture diagram">
-              <img src="images/work/duefx-architecture-1120.webp" width="1120" height="428" loading="lazy" decoding="async" alt="Architecture diagram. The CBN rates API, a parallel-market source and PostgreSQL feed three Airflow DAGs that land raw files in GCS. dbt builds raw, staging and mart layers in BigQuery, Metabase serves Executive, Pricing and Operations dashboards, and Cloud Monitoring and Grafana send alerts to Telegram." />
+            <button type="button" class="zoom" data-zoom="images/work/duefx-dbt-lineage.webp" data-zoom-w="2000" data-zoom-h="1102" aria-label="Open full size: Due FX dbt lineage graph">
+              <img src="images/work/duefx-dbt-lineage-1120.webp" width="1120" height="617" loading="lazy" decoding="async" alt="dbt lineage graph. Five raw BigQuery sources feed staging models, which feed fact tables, dimension tables and a daily corridor mart. Two custom tests check that buy rates never exceed sell rates." />
             </button>
-            <figcaption class="evidence-cap">Architecture: three Airflow ingestion DAGs land raw data in GCS, dbt builds staging and mart models in BigQuery, Metabase serves three dashboards, and pipeline alerts go to Telegram.</figcaption>
+            <figcaption class="evidence-cap">dbt lineage graph generated from the project&rsquo;s own dbt code: raw sources through staging into facts, dimensions and a daily corridor mart, with the two custom buy/sell rate tests.</figcaption>
           </figure>
         </div>
       </article>
