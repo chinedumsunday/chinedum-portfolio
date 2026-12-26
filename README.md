@@ -15,6 +15,7 @@ python3 -m http.server 8000
 - `image-slot.js` — image placeholder element (portrait)
 - `og-image.png` — 1200×630 link-preview image (Open Graph / X), rendered from `og/card.html` (command at the top of that file)
 - `images/work/` — evidence images for the selected projects (see below)
+- `mockups/datatel-dag.html` — source of the labelled DataTel DAG mockup (structure from the repo, no run results); replace it with a real Airflow screenshot when you have one
 - `uploads/` — CV PDF
 - `netlify/functions/ask.js` — the "Ask about me" assistant (`POST /api/ask`)
 - `knowledge/about.md` — the only facts the assistant may use; edit this to change its answers
