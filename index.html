@@ -544,9 +544,9 @@ class Component extends DCLogic {
       aboutCols: n ? "minmax(0,1fr)" : "minmax(0,0.8fr) minmax(0,1.7fr)",
       expCols: n ? "minmax(0,1fr)" : "132px minmax(0,1fr)",
       listCols: n ? "minmax(0,1fr)" : "minmax(0,240px) minmax(0,1fr) 150px",
-      heroPadT: n ? "64px" : "18svh",
+      heroPadT: n ? "40px" : "18svh",
       heroPadB: n ? "56px" : "96px",
-      heroStack: n ? "22px" : "26px",
+      heroStack: n ? "18px" : "26px",
       progress: this.progress,
       clockWide: this.clockWide,
       clockNarrow: this.clockNarrow,
@@ -745,8 +745,24 @@ class Component extends DCLogic {
   }
   .lightbox-close:hover { border-color: var(--line-strong); }
   .lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .lightbox-body { overflow: auto; max-height: calc(94vh - 52px); }
-  .lightbox-body img { display: block; width: 100%; height: auto; }
+  .lightbox[open] { display: flex; flex-direction: column; }
+  .lightbox-body { flex: 1 1 auto; min-height: 0; overflow: auto; max-height: calc(94vh - 52px); display: flex; touch-action: pan-x pan-y; overscroll-behavior: contain; }
+  .lightbox-body img { display: block; flex: none; width: 100%; max-width: none; height: auto; margin: auto; cursor: zoom-in; }
+  .lightbox-body.zoomed img { cursor: zoom-out; }
+  .lightbox-hint { flex: none; padding: 8px 14px; border-top: 1px solid var(--line); font: 400 11px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.08em; color: var(--muted); }
+  html:has(.lightbox[open]) { overflow: hidden; }
+  /* Phones: the viewer fills the screen, with a large close button. */
+  @media (max-width: 760px) {
+    .lightbox { width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; }
+    .lightbox-body { max-height: none; }
+    .lightbox-bar { padding: 8px 10px 8px 14px; }
+    .lightbox-bar #lightbox-cap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .lightbox-close { min-height: 44px; padding: 10px 16px; }
+  }
+  /* Touch screens: say the images open, since there is no hover. */
+  @media (hover: none) and (pointer: coarse) {
+    .zoom::after { content: "Tap to enlarge"; opacity: 1; }
+  }
   /* Keyboard focus on the page's own links and buttons. */
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   /* Pipeline strips: a vertical list by default; across the column when it is wide enough
@@ -785,13 +801,61 @@ class Component extends DCLogic {
     <span id="lightbox-cap"></span>
     <button type="button" class="lightbox-close" id="lightbox-close">Close ✕</button>
   </div>
-  <div class="lightbox-body"><img id="lightbox-img" alt=""></div>
+  <div class="lightbox-body" id="lightbox-body"><img id="lightbox-img" alt=""></div>
+  <div class="lightbox-hint" id="lightbox-hint">Double-click to zoom, then drag or scroll to move around.</div>
 </dialog>
 <script>
 (function () {
   var box = document.getElementById("lightbox"), img = document.getElementById("lightbox-img"),
-      cap = document.getElementById("lightbox-cap"), opener = null;
+      cap = document.getElementById("lightbox-cap"), body = document.getElementById("lightbox-body"),
+      opener = null, scale = 1, closingFromHistory = false;
   if (!box || typeof box.showModal !== "function") return;
+  var touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  document.getElementById("lightbox-hint").textContent = touch
+    ? "Pinch or double-tap to zoom, drag to move, back to close."
+    : "Double-click to zoom, then drag the scrollbars or scroll to move around.";
+
+  // Zoom by widening the image inside a scrolling box, keeping the point (cx, cy) in place.
+  function setScale(next, cx, cy) {
+    next = Math.max(1, Math.min(4, next));
+    var r = body.getBoundingClientRect();
+    if (cx == null) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+    var ir = img.getBoundingClientRect();
+    var fx = (cx - ir.left) / ir.width, fy = (cy - ir.top) / ir.height;
+    scale = next;
+    img.style.width = (scale * 100) + "%";
+    body.classList.toggle("zoomed", scale > 1);
+    var nr = img.getBoundingClientRect();
+    body.scrollLeft += (nr.left + fx * nr.width) - cx;
+    body.scrollTop += (nr.top + fy * nr.height) - cy;
+  }
+  img.addEventListener("dblclick", function (e) { setScale(scale > 1 ? 1 : 2.5, e.clientX, e.clientY); });
+  var pinch = null, lastTap = 0;
+  function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+  body.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 2) {
+      pinch = { d: dist(e.touches), s: scale };
+    } else if (e.touches.length === 1) {
+      var now = Date.now();
+      if (now - lastTap < 300) {
+        e.preventDefault();
+        setScale(scale > 1 ? 1 : 2.5, e.touches[0].clientX, e.touches[0].clientY);
+        lastTap = 0;
+      } else lastTap = now;
+    }
+  }, { passive: false });
+  body.addEventListener("touchmove", function (e) {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    var t = e.touches;
+    setScale(pinch.s * dist(t) / pinch.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+  }, { passive: false });
+  body.addEventListener("touchend", function (e) { if (e.touches.length < 2) pinch = null; });
+
+  // The back gesture closes the viewer instead of leaving the page.
+  window.addEventListener("popstate", function () {
+    if (box.open) { closingFromHistory = true; box.close(); }
+  });
   document.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest(".zoom");
     if (!btn) return;
@@ -803,12 +867,17 @@ class Component extends DCLogic {
     img.alt = thumb ? thumb.alt : "";
     var fig = btn.closest("figure"), fc = fig && fig.querySelector("figcaption");
     cap.textContent = fc ? fc.textContent : "";
+    scale = 1; img.style.width = ""; body.classList.remove("zoomed");
     box.showModal();
+    body.scrollTop = 0; body.scrollLeft = 0;
+    history.pushState({ lightbox: true }, "");
     document.getElementById("lightbox-close").focus();
   });
   document.getElementById("lightbox-close").addEventListener("click", function () { box.close(); });
   box.addEventListener("click", function (e) { if (e.target === box) box.close(); }); // backdrop
   box.addEventListener("close", function () {
+    if (!closingFromHistory && history.state && history.state.lightbox) history.back();
+    closingFromHistory = false;
     img.removeAttribute("src");
     if (opener) opener.focus();
     opener = null;

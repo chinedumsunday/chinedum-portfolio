@@ -94,7 +94,6 @@ Repository: github.com/chinedumsunday/Altschool-karatu-capsone-datatel-project.
 - Weather pipeline (github.com/chinedumsunday/weather_pipeline): geocodes cities and pulls current weather from the OpenWeatherMap API, transforms it with pandas and exports CSV.
 - Countries pipeline (github.com/chinedumsunday/countries_pipeline): extracts country data from the REST Countries API, normalises it with pandas, runs quality checks (not empty, no nulls, no duplicates) and loads to CSV, with logging at every stage.
 - Financial reconciliation pipeline (github.com/chinedumsunday/financial-reconciliation-pipeline): cleans messy multi-provider payment logs (several amount formats, cents versus dollars, test orders, retries), archives raw events to MongoDB for audit, and reconciles internal payments against bank settlements in SQL with key fallback and dedup CTEs, reporting orphan settlements and the discrepancy gap. Uses synthetic data.
-- Last.fm pipeline: listed on his CV as part of his ETL collection; no further detail.
 - Automated content pipeline (private repository): monitors feeds and GitHub activity, scores items with Claude, drafts posts in a matched voice and sends them to a Telegram approval gate before publishing through the LinkedIn Posts API; nothing publishes without a button press.
 
 ## Canton / DAML and Web3
