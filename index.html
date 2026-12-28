@@ -149,16 +149,17 @@
 
   <nav style="position:sticky;top:0;z-index:20;padding:14px 5vw;border-bottom:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(10px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)">
     <div ref="{{ progress }}" style="position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--accent);opacity:0.7;transform:scaleX(0);transform-origin:left center"></div>
-    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <div class="wrap nav-bar" style="display:flex;align-items:center;justify-content:space-between">
       <a href="#top" style="color:var(--fg);white-space:nowrap">Chinedum Sunday</a>
       <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-        <div style="display:flex;gap:28px">
+        <div class="nav-links" style="display:flex">
           <a data-wipe="1" href="#work" style="color:var(--muted)">Work</a>
           <a data-wipe="1" href="#experience" style="color:var(--muted)">Experience</a>
           <a data-wipe="1" href="#about" style="color:var(--muted)">About</a>
           <a data-wipe="1" href="#contact" style="color:var(--muted)">Contact</a>
+          <a data-wipe="1" href="/businesses/" style="color:var(--muted)">For businesses</a>
         </div>
-        <div style="display:flex;align-items:center;gap:24px">
+        <div class="nav-tools" style="display:flex;align-items:center">
           <span ref="{{ clockWide }}" class="nav-clock" style="letter-spacing:0.1em;white-space:nowrap">WAT</span>
           <button type="button" onClick="{{ toggleTheme }}" aria-label="Switch between light and dark theme" title="Switch theme" style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1;color:var(--muted);background:none;border:1px solid var(--line-3);padding:7px 10px;cursor:pointer;transition:color 200ms ease-out,border-color 200ms ease-out" style-hover="color:var(--accent);border-color:var(--accent)">&#9680;</button>
           <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border:1px solid var(--line-3);padding:7px 12px;white-space:nowrap" style-hover="color:var(--accent);border-color:var(--accent)">CV &darr;</a>
@@ -178,6 +179,7 @@
       <a href="#experience" onClick="{{ toggleMenu }}">Experience</a>
       <a href="#about" onClick="{{ toggleMenu }}">About</a>
       <a href="#contact" onClick="{{ toggleMenu }}">Contact</a>
+      <a href="/businesses/" onClick="{{ toggleMenu }}">For businesses</a>
       <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--accent)">CV &darr;</a>
       <button type="button" onClick="{{ toggleTheme }}" aria-label="Switch between light and dark theme" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg);background:none;border:none;padding:0;text-align:left;cursor:pointer">&#9680;&nbsp;&nbsp;Theme</button>
     </div>
@@ -483,7 +485,7 @@
         <a ref="{{ emailRef }}" href="#contact" style="font-size:clamp(20px,2.6vw,38px);letter-spacing:-0.02em;color:var(--accent);width:fit-content;border-bottom:1px solid var(--line-2);padding-bottom:8px;transition:border-color 200ms ease-out" style-hover="border-bottom-color:var(--accent)">Email me</a>
         <div style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">
           <a href="uploads/Chinedum_Sunday_Data_Engineer_CV.pdf" download="" style="color:var(--fg);border:1px solid var(--line-3);padding:10px 16px;transition:color 200ms ease-out,border-color 200ms ease-out" style-hover="color:var(--accent);border-color:var(--accent)">Download CV &darr;</a>
-          <a data-wipe="1" href="tel:+2349127966144" style="color:var(--muted)">+234 912 796 6144</a>
+          <a data-wipe="1" href="tel:+2349011414212" style="color:var(--muted)">+234 901 141 4212</a>
           <a data-wipe="1" href="https://github.com/chinedumsunday" target="_blank" rel="noopener" style="color:var(--muted)">GitHub</a>
           <a data-wipe="1" href="https://www.linkedin.com/in/chinedumsunday" target="_blank" rel="noopener" style="color:var(--muted)">LinkedIn</a>
           <a data-wipe="1" href="https://x.com/chinedum_e_s" target="_blank" rel="noopener" style="color:var(--muted)">X @chinedum_e_s</a>
@@ -728,6 +730,9 @@ class Component extends DCLogic {
   .zoom:hover::after, .zoom:focus-visible::after { opacity: 1; }
   .zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (min-width: 761px) and (max-width: 1024px) { .nav-clock { display: none; } }
+  /* Nav gaps. Just above the 760px breakpoint they tighten so every link stays on one line. */
+  .nav-bar { gap: 24px; } .nav-links { gap: 28px; } .nav-tools { gap: 24px; }
+  @media (min-width: 761px) and (max-width: 900px) { .nav-bar { gap: 16px; } .nav-links { gap: 14px; } .nav-tools { gap: 16px; } }
   .fig-grid[hidden], figure[data-evidence][hidden] { display: none !important; }
   .evidence-cap { color: var(--text-2); font-size: 14px; line-height: 1.55; max-width: 62ch; }
   .lightbox {

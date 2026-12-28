@@ -10,6 +10,7 @@ Sources: his CV (December 2026), his portfolio site chinedumsunday.com, and the 
 - Background: B.Sc. in Statistics, then a Professional Diploma in Data Engineering.
 - Builds pipelines end to end: real-time ingestion with LLM drafting behind validation gates, and batch ELT on GCP with Airflow, dbt and BigQuery. Also builds on the Canton Network with DAML.
 - Cares about the parts that make data trustworthy: idempotent loads, data quality checks, tests, CI and documented design decisions.
+- Also offers businesses a service, described at chinedumsunday.com/businesses/: he checks their records for missing money, then automates the fix. The one-week check uses three months of invoices, bank statements and sales records to show who hasn't paid, what was paid twice and what doesn't match; its price is agreed in writing first, and the business pays nothing if the check finds less than it costs. Automating the fix is a separate, optional service for a fixed monthly fee.
 
 ## Contact
 

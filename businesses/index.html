@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find missing money and automate the fix | Chinedum Sunday</title>
+<meta name="description" content="In one week, see who hasn&rsquo;t paid, what was paid twice and what doesn&rsquo;t match. Then I automate the fix, so your team stops checking by hand.">
+<link rel="canonical" href="https://chinedumsunday.com/businesses/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:title" content="Find missing money and automate the fix | Chinedum Sunday">
+<meta property="og:description" content="In one week, see who hasn&rsquo;t paid, what was paid twice and what doesn&rsquo;t match. Then I automate the fix, so your team stops checking by hand.">
+<meta property="og:url" content="https://chinedumsunday.com/businesses/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chinedum Sunday">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Find missing money and automate the fix | Chinedum Sunday">
+<meta name="twitter:description" content="In one week, see who hasn&rsquo;t paid, what was paid twice and what doesn&rsquo;t match. Then I automate the fix, so your team stops checking by hand.">
+<meta name="twitter:creator" content="@chinedum_e_s">
+
+<style>
+  /* Colour variables: copied from /index.html. Keep the two in step.
+     Dark is the authored default. Light is applied either by system preference
+     (when the visitor has expressed no choice) or by an explicit data-theme. */
+  :root {
+    color-scheme: dark;
+    --bg: #0F0D0C; --bg-mid: #161312; --bg-edge: #0A0908; --card: #14100E;
+    --fg: #F2F2F2; --text-2: #BDBAB4; --muted: #8B8C64;
+    --accent: #BDF26D; --accent-fill: #BDF26D; --on-accent: #0F0D0C;
+    --line: rgba(255,255,255,0.08); --line-2: rgba(255,255,255,0.1);
+    --line-3: rgba(255,255,255,0.14);
+    --line-strong: rgba(255,255,255,0.32); --wash: rgba(255,255,255,0.02);
+    --nav-bg: rgba(15,13,12,0.78); --menu-bg: rgba(15,13,12,0.96);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      color-scheme: light;
+      --bg: #F5F3EF; --bg-mid: #FFFFFF; --bg-edge: #E8E3DA; --card: #FFFFFF;
+      --fg: #14100E; --text-2: #45413C; --muted: #5C5D3E;
+      --accent: #4F6B18; --accent-fill: #6FA01C; --on-accent: #0F0D0C;
+      --line: rgba(20,16,14,0.10); --line-2: rgba(20,16,14,0.12);
+      --line-3: rgba(20,16,14,0.16);
+      --line-strong: rgba(20,16,14,0.38); --wash: rgba(20,16,14,0.04);
+      --nav-bg: rgba(245,243,239,0.78); --menu-bg: rgba(245,243,239,0.96);
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F5F3EF; --bg-mid: #FFFFFF; --bg-edge: #E8E3DA; --card: #FFFFFF;
+    --fg: #14100E; --text-2: #45413C; --muted: #5C5D3E;
+    --accent: #4F6B18; --accent-fill: #6FA01C; --on-accent: #0F0D0C;
+    --line: rgba(20,16,14,0.10); --line-2: rgba(20,16,14,0.12);
+    --line-3: rgba(20,16,14,0.16);
+    --line-strong: rgba(20,16,14,0.38); --wash: rgba(20,16,14,0.04);
+    --nav-bg: rgba(245,243,239,0.78); --menu-bg: rgba(245,243,239,0.96);
+  }
+  html, body { background: var(--bg); }
+</style>
+<script>
+  /* Applied before first paint so the correct theme never flashes.
+     Same localStorage key as the home page, so the choice carries across.
+     The "js" class lets the puzzle hide its answers until they are asked for;
+     without JavaScript the tables and the findings show together. */
+  (function () {
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* scroll-padding keeps anything scrolled to, or focused, clear of the sticky header. */
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--fg);
+    font-family: 'Archivo', Helvetica, sans-serif; font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  ::selection { background: var(--accent-fill); color: var(--on-accent); }
+  a { color: var(--fg); text-decoration: none; }
+  a:hover { color: var(--accent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .label { color: var(--accent); line-height: 1.6; }
+  .muted { color: var(--muted); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .skip { position: absolute; left: 5vw; top: -100px; z-index: 30; padding: 12px 16px; background: var(--card); border: 1px solid var(--line-3); }
+  .skip:focus { top: 8px; }
+
+  /* Links that underline on hover, as on the home page. */
+  .wipe { position: relative; }
+  .wipe::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left center;
+    transition: transform 180ms ease-out;
+  }
+  .wipe:hover::after { transform: scaleX(1); }
+  .textlink { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 12px; letter-spacing: 0.16em; }
+
+  /* Buttons */
+  .btn-fill, .btn-line {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 12px 18px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.3;
+  }
+  .btn-fill { background: var(--accent-fill); color: var(--on-accent); border: 1px solid var(--accent-fill); font-weight: 600; transition: filter 200ms ease-out; }
+  .btn-fill:hover { color: var(--on-accent); filter: brightness(1.08); }
+  .btn-line { color: var(--fg); background: none; border: 1px solid var(--line-3); transition: color 200ms ease-out, border-color 200ms ease-out; }
+  .btn-line:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 20; padding: 6px 5vw;
+    border-bottom: 1px solid var(--line); background: var(--nav-bg); backdrop-filter: blur(10px); color: var(--muted);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav-name { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); white-space: nowrap; }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .nav-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+  .theme-btn {
+    min-width: 44px; min-height: 44px; padding: 0 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1;
+    color: var(--muted); background: none; border: 1px solid var(--line-3); cursor: pointer;
+    transition: color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .nav .btn-line { font-size: 11px; letter-spacing: 0.18em; padding: 10px 14px; white-space: nowrap; }
+
+  /* Sections */
+  .section { border-top: 1px solid var(--line); padding: 90px 5vw; scroll-margin-top: 56px; }
+  .h2 { font-size: clamp(28px, 3.4vw, 48px); line-height: 1.05; font-weight: 800; letter-spacing: -0.028em; max-width: 22ch; text-wrap: balance; }
+  .lede { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--text-2); max-width: 60ch; }
+  .head { display: flex; flex-direction: column; gap: 14px; }
+  .body { color: var(--text-2); max-width: 62ch; }
+
+  /* 1. Hero: short, so the puzzle starts on a 1280 x 800 screen. */
+  .hero { padding: 64px 5vw 64px; }
+  .hero .wrap { display: flex; flex-direction: column; gap: 22px; }
+  .h1 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1.0; font-weight: 900; letter-spacing: -0.034em; text-wrap: balance; }
+  .intro { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--fg); max-width: 58ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; }
+  .promise { color: var(--text-2); font-size: 15px; }
+  .promise strong { color: var(--fg); font-weight: 600; }
+
+  /* 2. The puzzle */
+  .puzzle { padding-top: 72px; }
+  .ledgers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; align-items: start; }
+  .sheet { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line-3); font-size: 15px; line-height: 1.35; }
+  .sheet caption { caption-side: top; text-align: left; background: var(--card); border: 1px solid var(--line-3); border-bottom: none; }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 14px 16px; }
+  .cap-title { font-weight: 700; font-size: 16px; letter-spacing: -0.005em; }
+  .sheet th { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; color: var(--muted); text-align: left; padding: 10px 12px; border-top: 1px solid var(--line-3); border-bottom: 1px solid var(--line-3); white-space: nowrap; }
+  .sheet th.num { text-align: right; }
+  .sheet td { padding: 0 12px; height: 52px; border-top: 1px solid var(--line-2); vertical-align: middle; transition: color 400ms ease-out, background-color 200ms ease-out; }
+  .sheet .code, .sheet .date { font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sheet .desc { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: 0.02em; }
+  .sheet td.num { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; }
+  .sheet .mk { width: 44px; padding: 0; text-align: center; }
+  html:not(.js) .mk { display: none; }
+
+  /* A row is the visitor's guess when marked. The button is the real control;
+     the whole row also responds to a tap or click. */
+  .js .sheet tr.row { cursor: pointer; }
+  .js .sheet tr.row:hover td { background: var(--wash); }
+  .mark { width: 44px; height: 52px; display: flex; align-items: center; justify-content: center; padding: 0; background: none; border: none; cursor: pointer; color: inherit; }
+  .mark::before { content: ""; width: 16px; height: 16px; border: 1px solid var(--line-strong); transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+  .mark[aria-pressed="true"]::before { background: var(--accent-fill); border-color: var(--accent-fill); }
+  .mark:focus-visible { outline-offset: -4px; }
+  .mark:disabled { cursor: default; }
+  .sheet tr.marked td { background: color-mix(in srgb, var(--accent-fill) 9%, transparent); }
+  .js .sheet tr.marked:hover td { background: color-mix(in srgb, var(--accent-fill) 13%, transparent); }
+
+  /* After the reveal (and always without JavaScript): rows that match fade back,
+     problem rows stay bright, and a note sits under each problem row. */
+  .revealed .sheet tr.ok td, html:not(.js) .sheet tr.ok td { color: var(--muted); }
+  .revealed .sheet tr.row { cursor: default; }
+  .revealed .sheet tr.row:hover td { background: none; }
+  .revealed .sheet tr.marked td, .revealed .sheet tr.marked:hover td { background: color-mix(in srgb, var(--accent-fill) 9%, transparent); }
+  .revealed .sheet tr.bad td.num, html:not(.js) .sheet tr.bad td.num { color: var(--accent); font-weight: 500; }
+  .sheet tr.has-note td { border-bottom: none; }
+  .sheet tr.note td { border-top: none; height: auto; padding: 0 12px 14px; }
+  .note-text { display: flex; gap: 10px; align-items: baseline; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.5; color: var(--accent); }
+  .note-text::before { content: ""; flex: none; width: 14px; height: 1px; background: currentColor; transform: translateY(-3px); }
+  .sheet tr.note.ask .note-text { color: var(--text-2); }
+  .js .sheet tr.note.in .note-text { animation: noteIn 360ms ease-out both; }
+  @keyframes noteIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
+  html:not(.js) .controls { display: none; }
+  .linkbtn { background: none; border: none; padding: 0; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); min-height: 44px; }
+  .linkbtn:hover { color: var(--accent); }
+
+  .results { margin-top: 44px; border-top: 1px solid var(--line-3); padding-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .js .results.in { animation: noteIn 400ms ease-out both; }
+  .tally { display: flex; flex-direction: column; gap: 6px; }
+  .total { font-size: clamp(52px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .spotted { font-size: 18px; color: var(--fg); margin-top: 10px; }
+  .spotted:empty { display: none; }
+  .findings { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+  .findings caption { text-align: left; padding-bottom: 12px; color: var(--muted); }
+  .findings th { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; color: var(--muted); text-align: left; padding: 0 16px 10px 0; border-bottom: 1px solid var(--line-3); }
+  .findings th.num { text-align: right; padding-right: 0; }
+  .findings td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line-2); vertical-align: top; color: var(--text-2); }
+  .findings td:first-child { color: var(--fg); font-weight: 600; white-space: nowrap; }
+  .findings td.num { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--fg); padding-right: 0; }
+  .findings tfoot td { border-bottom: none; border-top: 1px solid var(--line-strong); color: var(--fg); font-weight: 700; }
+  .findings tfoot td.num { color: var(--accent); font-size: 18px; font-weight: 600; }
+  .ask-box { border: 1px solid var(--line-3); padding: 18px 20px; color: var(--text-2); max-width: 70ch; }
+  .ask-box strong { color: var(--fg); }
+  .after { display: flex; flex-direction: column; gap: 4px; }
+  .after p { font-size: 18px; color: var(--fg); }
+
+  /* 3. What you'll get back */
+  .report { margin-top: 48px; border-top: 1px solid var(--line-strong); }
+  .finding { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px 56px; padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .f-side { display: flex; flex-direction: column; gap: 6px; }
+  .f-no { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--accent); }
+  .f-amt { font-size: clamp(34px, 3.6vw, 52px); line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .f-body { display: flex; flex-direction: column; gap: 26px; }
+  .f-body h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; font-weight: 700; letter-spacing: -0.018em; }
+  .f-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
+  .f-parts dt { display: flex; gap: 10px; align-items: baseline; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  .f-parts dt span { color: var(--accent); }
+  .f-parts dd { color: var(--fg); font-size: 17px; line-height: 1.6; }
+  .finding--quiet .f-amt, .finding--quiet .f-body h3 { color: var(--text-2); }
+  .finding--quiet .f-parts dd { color: var(--text-2); }
+  .finding--quiet .f-no { color: var(--muted); }
+  /* The fifth part, how I'd automate it: spans the row, with an accent label and a thin accent line. */
+  .f-parts .f-auto { grid-column: 1 / -1; border-left: 1px solid var(--accent); padding-left: 20px; }
+  .f-parts .f-auto dt, .f-parts .f-auto dt span { color: var(--accent); }
+  .f-parts .f-auto dt { border-bottom-color: transparent; padding-bottom: 0; }
+  .finding--quiet .f-parts .f-auto dd { color: var(--text-2); }
+
+  .sum { margin-top: 56px; background: var(--card); border: 1px solid var(--line-3); }
+  .sum-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .sum-total { padding: 36px 32px; border-right: 1px solid var(--line-3); display: flex; flex-direction: column; gap: 10px; }
+  .sum-total .big { font-size: clamp(56px, 7vw, 104px); line-height: 0.92; font-weight: 900; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .sum-total p { color: var(--text-2); }
+  .sum-total p strong { color: var(--fg); font-weight: 700; }
+  .sum-list { display: flex; flex-direction: column; }
+  .sum-list li { padding: 28px 32px; display: flex; gap: 18px; align-items: baseline; font-size: 18px; line-height: 1.45; color: var(--text-2); }
+  .sum-list li + li { border-top: 1px solid var(--line-3); }
+  .sum-list .n { font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--fg); min-width: 1.2ch; }
+  .sum-list strong { color: var(--fg); font-weight: 700; }
+  .sum-foot { border-top: 1px solid var(--line-3); padding: 26px 32px 30px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+  .sum-foot p { color: var(--text-2); max-width: 62ch; }
+
+  /* 4. The guarantee: one full-width band. */
+  .band { background: var(--card); border-top: 1px solid var(--line-3); border-bottom: 1px solid var(--line-3); padding: 96px 5vw; }
+  .band .wrap { display: flex; flex-direction: column; gap: 24px; }
+  .band h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.0; font-weight: 900; letter-spacing: -0.034em; max-width: 18ch; text-wrap: balance; }
+  .band p { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--text-2); max-width: 56ch; }
+  .band + .section { border-top: none; }
+
+  /* 5. How it works */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-top: 40px; }
+  .steps li { padding: 28px 28px 8px 0; display: flex; flex-direction: column; gap: 10px; }
+  .steps li + li { border-left: 1px solid var(--line); padding-left: 28px; }
+  .steps .day { color: var(--accent); }
+  .steps h3 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+  /* The optional fourth step, set apart from Days 1 to 7. */
+  .steps li.step-after { grid-column: 1 / -1; margin-top: 28px; padding: 24px 28px; border: 1px solid var(--line-3); background: var(--card); }
+  .steps li.step-after .day { color: var(--muted); }
+
+  /* 6. Who checks your records */
+  .who { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+  .frame { position: relative; padding: 14px; border: 1px solid var(--line-2); }
+  .frame .c { position: absolute; width: 14px; height: 14px; }
+  .frame .tl { top: -1px; left: -1px; border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+  .frame .tr { top: -1px; right: -1px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+  .frame .bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+  .frame .br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+  .frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
+  .frame-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 10px; color: var(--muted); }
+  .who-text { display: flex; flex-direction: column; gap: 22px; }
+  .proof { border-top: 1px solid var(--line); margin-top: 6px; }
+  .proof li { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+  .proof p { color: var(--fg); font-size: 17px; max-width: 60ch; }
+  .proof a { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; color: var(--muted); font-size: 11.5px; letter-spacing: 0.16em; }
+
+  /* Then I automate the fix: the main service, so it gets real weight. */
+  .h2--big { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.0; font-weight: 900; letter-spacing: -0.032em; }
+  .h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+  /* The five-step strip, rebuilt from the strips on the home page: round nodes on a
+     line with mono labels. Down the left on narrow screens, across from 900px. */
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; border-top: 1px solid var(--line); padding-top: 36px; }
+  .flow li { position: relative; padding: 0 0 28px 34px; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 18px; bottom: 2px; width: 2px; background: var(--line-strong); }
+  .flow-node { position: absolute; left: 0; top: 3px; width: 12px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); }
+  .flow-label { display: block; color: var(--accent); font-size: 12px; letter-spacing: 0.14em; font-weight: 500; line-height: 18px; }
+  .flow p { margin-top: 8px; color: var(--text-2); max-width: 34ch; }
+  .fix-more { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px 64px; margin-top: 56px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .jobs { margin-top: 18px; }
+  .jobs li { position: relative; padding: 14px 0 14px 20px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.5; }
+  .jobs li:last-child { border-bottom: 1px solid var(--line); }
+  .jobs li::before { content: "\00B7"; position: absolute; left: 2px; top: 14px; color: var(--accent); font-weight: 700; }
+  .fix-close { display: flex; flex-direction: column; gap: 24px; align-self: end; }
+  .fix-close p { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: var(--fg); max-width: 52ch; }
+
+  /* 8. Questions */
+  .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr); gap: 32px 64px; align-items: start; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 60px; padding: 14px 0; font-size: 19px; font-weight: 600; line-height: 1.35;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 400; color: var(--accent); flex: none; width: 20px; text-align: center; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq summary:hover { color: var(--accent); }
+  .faq p { padding: 0 36px 22px 0; color: var(--text-2); max-width: 62ch; }
+
+  /* 9. Closing */
+  .closing .wrap { display: flex; flex-direction: column; gap: 24px; }
+  .closing h2 { font-size: clamp(34px, 5vw, 72px); line-height: 1.0; font-weight: 900; letter-spacing: -0.034em; max-width: 18ch; }
+  .contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; color: var(--text-2); }
+  .contact-line a { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact-line .email { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 5px; }
+  .contact-line .email:hover { text-decoration-color: var(--accent); }
+
+  .footer { border-top: 1px solid var(--line); padding: 24px 5vw; color: var(--muted); letter-spacing: 0.2em; }
+  .footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; align-items: center; }
+  .footer span { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-portfolio { display: none; align-items: center; min-height: 44px; color: var(--muted); }
+
+  @media (min-width: 900px) {
+    .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .flow li { padding: 30px 24px 0 0; }
+    .flow li:not(:last-child)::after { left: 16px; right: 4px; top: 8px; bottom: auto; width: auto; height: 2px; }
+    .flow-node { top: 3px; }
+  }
+  @media (min-width: 1000px) {
+    .ledgers { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+    .results { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr); gap: 32px 64px; }
+    .results .tally { grid-row: span 3; }
+  }
+  @media (max-width: 960px) {
+    .split, .fix-more { grid-template-columns: minmax(0, 1fr); }
+    .finding { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 40px 0; }
+    .f-side { flex-direction: row; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .sum-grid { grid-template-columns: minmax(0, 1fr); }
+    .sum-total { border-right: none; border-bottom: 1px solid var(--line-3); }
+    .who { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 32px 40px; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding: 40px 5vw 48px; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps li, .steps li + li { border-left: none; padding: 24px 0 20px; }
+    .steps li.step-after { padding: 20px; }
+    .steps li + li { border-top: 1px solid var(--line); }
+    .f-parts { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .who { grid-template-columns: minmax(0, 1fr); }
+    .frame { max-width: 280px; }
+    .band { padding: 72px 5vw; }
+  }
+  /* Phones: one header row (name, theme, Book a call); Portfolio moves to the footer.
+     Tables tighten so all four columns fit without sideways scrolling. */
+  @media (max-width: 560px) {
+    .nav .wrap { gap: 10px; }
+    .nav.mono, .nav .btn-line { letter-spacing: 0.1em; }
+    .nav-right { gap: 10px; }
+    .nav-link { display: none; }
+    .nav .btn-line { padding: 10px 12px; }
+    .footer-portfolio { display: inline-flex; }
+    .sheet { font-size: 14px; }
+    .sheet th { padding: 9px 6px; font-size: 10px; letter-spacing: 0.08em; }
+    .sheet td { padding: 0 6px; height: 50px; }
+    .sheet tr.note td { padding: 0 6px 12px; }
+    .mark { height: 50px; }
+    .sheet .code, .sheet .date { font-size: 12px; }
+    .sheet .desc { font-size: 11px; letter-spacing: 0; word-break: break-word; }
+    .sheet td.num { font-size: 12.5px; }
+    .cap { padding: 12px; }
+    .note-text { font-size: 10.5px; letter-spacing: 0.08em; }
+    .note-text::before { width: 10px; }
+    .findings { font-size: 15px; }
+    .findings td:first-child { white-space: normal; }
+    .sum-total, .sum-list li, .sum-foot { padding-left: 20px; padding-right: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+<script src="/businesses/page.js" defer></script>
+</head>
+<body>
+<a class="skip mono" href="#main">Skip to content</a>
+
+<!-- Email address (here and below): must match <meta name="contact-email"> in /index.html.
+     Booking links: their href is the email fallback; page.js swaps in BOOKING_URL. -->
+<header class="nav mono">
+  <div class="wrap">
+    <a class="nav-name" href="/">Chinedum Sunday</a>
+    <div class="nav-right">
+      <a class="nav-link wipe" href="/">Portfolio</a>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark theme" title="Switch theme">&#9680;</button>
+      <a class="btn-line" data-booking href="mailto:chinedumsunday5@gmail.com?subject=15-minute%20call%20about%20our%20records">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Hero -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <p class="mono label">For small businesses</p>
+      <h1 class="h1" id="h1">Who still owes you money?</h1>
+      <p class="intro">Send me three months of invoices, bank statements and sales records. In one week, I&rsquo;ll show you who hasn&rsquo;t paid, what was paid twice, and what doesn&rsquo;t match. Then I&rsquo;ll automate the fix, so your team doesn&rsquo;t have to keep checking.</p>
+      <div class="actions">
+        <a class="btn-fill" data-booking href="mailto:chinedumsunday5@gmail.com?subject=15-minute%20call%20about%20our%20records">Book a 15-minute call</a>
+        <a class="wipe mono textlink" href="#puzzle">Try to find the missing $2,960 &darr;</a>
+      </div>
+      <p class="promise"><strong>If the check finds less than it costs, you pay nothing.</strong></p>
+    </div>
+  </section>
+
+  <!-- 2. The puzzle -->
+  <section class="section puzzle" id="puzzle" aria-labelledby="h-puzzle">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono label">Made-up company</p>
+        <h2 class="h2" id="h-puzzle">Can you find the missing $2,960?</h2>
+        <p class="lede">Here is one month of invoices for a made-up company, and its bank statement up to 30 November. Three things have cost it money. Tap the rows that look wrong.</p>
+      </div>
+
+      <div class="ledgers">
+        <table class="sheet" id="sheet-invoices">
+          <caption><div class="cap"><span class="cap-title">Invoices sent</span><span class="mono muted">Made-up company</span></div></caption>
+          <thead>
+            <tr><th class="mk" scope="col"><span class="sr-only">Your mark</span></th><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col" class="num">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row ok"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: invoice 1041, 3 Oct, Harbour Cafe, $420"></button></td><td class="code">1041</td><td class="date">3 Oct</td><td>Harbour Cafe</td><td class="num">$420</td></tr>
+            <tr class="row bad has-note" data-group="short"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: invoice 1042, 5 Oct, Mill Lane Dental, $1,150"></button></td><td class="code">1042</td><td class="date">5 Oct</td><td>Mill Lane Dental</td><td class="num">$1,150</td></tr>
+            <tr class="note" data-step="3"><td class="mk"></td><td colspan="4"><span class="note-text">Paid $1,050 on 9 Oct: $100 short</span></td></tr>
+            <tr class="row ok"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: invoice 1043, 8 Oct, Northgate Gym, $680"></button></td><td class="code">1043</td><td class="date">8 Oct</td><td>Northgate Gym</td><td class="num">$680</td></tr>
+            <tr class="row ask has-note"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: invoice 1044, 11 Oct, Harbour Cafe, $420"></button></td><td class="code">1044</td><td class="date">11 Oct</td><td>Harbour Cafe</td><td class="num">$420</td></tr>
+            <tr class="note ask" data-step="4"><td class="mk"></td><td colspan="4"><span class="note-text">Maybe the unnamed $420 on 19 Oct. Ask first</span></td></tr>
+            <tr class="row bad has-note" data-group="unpaid"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: invoice 1045, 14 Oct, Oak &amp; Sons, $2,300"></button></td><td class="code">1045</td><td class="date">14 Oct</td><td>Oak &amp; Sons</td><td class="num">$2,300</td></tr>
+            <tr class="note" data-step="1"><td class="mk"></td><td colspan="4"><span class="note-text">No payment by 30 Nov: $2,300 not paid</span></td></tr>
+            <tr class="row ok"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: invoice 1046, 18 Oct, Riverside School, $940"></button></td><td class="code">1046</td><td class="date">18 Oct</td><td>Riverside School</td><td class="num">$940</td></tr>
+          </tbody>
+        </table>
+
+        <table class="sheet" id="sheet-bank">
+          <caption><div class="cap"><span class="cap-title">Bank statement, 1 October to 30 November</span><span class="mono muted">Made-up company</span></div></caption>
+          <thead>
+            <tr><th class="mk" scope="col"><span class="sr-only">Your mark</span></th><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="num">In</th><th scope="col" class="num">Out</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row ok"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: 6 Oct, Harbour Cafe, $420 in"></button></td><td class="date">6 Oct</td><td class="desc">HARBOUR CAFE</td><td class="num">$420</td><td class="num"></td></tr>
+            <tr class="row bad has-note" data-group="short"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: 9 Oct, Mill Lane Dental, $1,050 in"></button></td><td class="date">9 Oct</td><td class="desc">MILL LANE DENTAL</td><td class="num">$1,050</td><td class="num"></td></tr>
+            <tr class="note" data-step="3"><td class="mk"></td><td colspan="4"><span class="note-text">Invoice 1042 was $1,150: $100 short</span></td></tr>
+            <tr class="row bad" data-group="twice"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: 10 Oct, Paperline Ltd invoice 778, $560 out"></button></td><td class="date">10 Oct</td><td class="desc">PAPERLINE LTD INV 778</td><td class="num"></td><td class="num">$560</td></tr>
+            <tr class="row bad has-note" data-group="twice"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: 12 Oct, Paperline Ltd invoice 778, $560 out"></button></td><td class="date">12 Oct</td><td class="desc">PAPERLINE LTD INV 778</td><td class="num"></td><td class="num">$560</td></tr>
+            <tr class="note" data-step="2"><td class="mk"></td><td colspan="4"><span class="note-text">Invoice 778 paid twice: $560 extra</span></td></tr>
+            <tr class="row ok"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: 15 Oct, Northgate Gym, $680 in"></button></td><td class="date">15 Oct</td><td class="desc">NORTHGATE GYM</td><td class="num">$680</td><td class="num"></td></tr>
+            <tr class="row ask has-note"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: 19 Oct, transfer with no name, $420 in"></button></td><td class="date">19 Oct</td><td class="desc">TRANSFER, NO NAME</td><td class="num">$420</td><td class="num"></td></tr>
+            <tr class="note ask" data-step="4"><td class="mk"></td><td colspan="4"><span class="note-text">No name. Ask before marking paid</span></td></tr>
+            <tr class="row ok"><td class="mk"><button type="button" class="mark" aria-pressed="false" aria-label="Looks wrong: 21 Oct, Riverside School, $940 in"></button></td><td class="date">21 Oct</td><td class="desc">RIVERSIDE SCHOOL</td><td class="num">$940</td><td class="num"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn-fill" id="reveal">Show me what you&rsquo;d find</button>
+        <button type="button" class="linkbtn wipe" id="reset" hidden>Try again</button>
+      </div>
+      <p class="sr-only" id="announce" aria-live="polite"></p>
+
+      <div class="results" id="results">
+        <div class="tally">
+          <p class="mono label">To follow up</p>
+          <p class="total"><span id="total">$2,960</span></p>
+          <p class="spotted" id="spotted"></p>
+        </div>
+        <table class="findings">
+          <caption class="mono">What the check found</caption>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What happened</th><th scope="col" class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Not paid</td><td>Invoice 1045: no payment from Oak &amp; Sons by 30 November</td><td class="num">$2,300</td></tr>
+            <tr><td>Paid twice</td><td>Paperline invoice 778 was paid on 10 and 12 October</td><td class="num">$560</td></tr>
+            <tr><td>Paid short</td><td>Mill Lane Dental paid $1,050 for an invoice of $1,150</td><td class="num">$100</td></tr>
+          </tbody>
+          <tfoot><tr><td>To follow up</td><td></td><td class="num">$2,960</td></tr></tfoot>
+        </table>
+        <div class="ask-box"><p><strong>Needs a person:</strong> A $420 transfer has no name. It may be Harbour Cafe paying invoice 1044. I&rsquo;d ask you before marking it paid.</p></div>
+        <div class="after">
+          <p>That took one month and thirteen rows. Your business has far more.</p>
+          <a class="wipe mono textlink" href="#findings">See what I&rsquo;d tell you about each one &darr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What you'll get back -->
+  <section class="section" id="findings" aria-labelledby="h-back">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-back">What you&rsquo;ll get back</h2>
+        <p class="lede">Not a list of numbers. For each problem, you get what happened, how I know, what it means, what to do next, and how I&rsquo;d stop it happening again. Here is how it would look for the company above.</p>
+      </div>
+
+      <div class="report">
+        <article class="finding" aria-labelledby="f1">
+          <div class="f-side"><span class="f-no">1</span><span class="f-amt">$2,300</span></div>
+          <div class="f-body">
+            <h3 id="f1">A customer who never paid</h3>
+            <dl class="f-parts">
+              <div><dt><span>1.1</span> What happened</dt><dd>You sent Oak &amp; Sons invoice 1045 on 14 October. By 30 November, no payment had arrived.</dd></div>
+              <div><dt><span>1.2</span> How I know</dt><dd>I looked for the amount, the invoice number and the customer&rsquo;s name in the bank statement. None of them appears.</dd></div>
+              <div><dt><span>1.3</span> What it means</dt><dd>This is the biggest amount you&rsquo;re owed, and it&rsquo;s 47 days old. Late invoices get harder to collect as time passes.</dd></div>
+              <div><dt><span>1.4</span> What to do</dt><dd>Call Oak &amp; Sons this week. Ask whether they received the invoice and what date they&rsquo;ll pay. I&rsquo;ll give you a short message to send.</dd></div>
+              <div class="f-auto"><dt><span>1.5</span> How I&rsquo;d automate it</dt><dd>Every morning, new bank payments are matched to your open invoices. When an invoice passes its due date, a reminder is written for you to approve.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="finding" aria-labelledby="f2">
+          <div class="f-side"><span class="f-no">2</span><span class="f-amt">$560</span></div>
+          <div class="f-body">
+            <h3 id="f2">A supplier you paid twice</h3>
+            <dl class="f-parts">
+              <div><dt><span>2.1</span> What happened</dt><dd>Paperline&rsquo;s invoice 778 was paid on 10 October, then again on 12 October.</dd></div>
+              <div><dt><span>2.2</span> How I know</dt><dd>Both payments have the same supplier, the same amount and the same invoice number, two days apart.</dd></div>
+              <div><dt><span>2.3</span> What it means</dt><dd>Paperline is probably holding $560 of your money, and may not have noticed.</dd></div>
+              <div><dt><span>2.4</span> What to do</dt><dd>Send them both payment dates and ask for a refund or a credit. Then have one person check the invoice number before any supplier is paid.</dd></div>
+              <div class="f-auto"><dt><span>2.5</span> How I&rsquo;d automate it</dt><dd>Before a supplier is paid, the invoice number, name and amount are checked against everything you&rsquo;ve already paid. A repeat is held until a person looks at it.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="finding" aria-labelledby="f3">
+          <div class="f-side"><span class="f-no">3</span><span class="f-amt">$100</span></div>
+          <div class="f-body">
+            <h3 id="f3">A customer who paid less than the bill</h3>
+            <dl class="f-parts">
+              <div><dt><span>3.1</span> What happened</dt><dd>Invoice 1042 to Mill Lane Dental was $1,150. They paid $1,050.</dd></div>
+              <div><dt><span>3.2</span> How I know</dt><dd>The name and date match, but the amount is $100 short.</dd></div>
+              <div><dt><span>3.3</span> What it means</dt><dd>It could be a typing mistake, or a discount someone agreed and didn&rsquo;t write down.</dd></div>
+              <div><dt><span>3.4</span> What to do</dt><dd>Ask your team about a discount first. If there wasn&rsquo;t one, ask Mill Lane Dental for the $100.</dd></div>
+              <div class="f-auto"><dt><span>3.5</span> How I&rsquo;d automate it</dt><dd>When a payment comes in short, it&rsquo;s flagged that morning with the difference, so you can ask about it while it&rsquo;s fresh.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="finding finding--quiet" aria-labelledby="f4">
+          <div class="f-side"><span class="f-no">4 &middot; Not in the total</span><span class="f-amt">$420</span></div>
+          <div class="f-body">
+            <h3 id="f4">A payment I&rsquo;d ask you about</h3>
+            <dl class="f-parts">
+              <div><dt><span>4.1</span> What happened</dt><dd>$420 arrived on 19 October with no name.</dd></div>
+              <div><dt><span>4.2</span> How I know</dt><dd>It&rsquo;s the same amount as Harbour Cafe&rsquo;s invoice 1044, which has no other payment.</dd></div>
+              <div><dt><span>4.3</span> What it means</dt><dd>It&rsquo;s probably theirs, but I can&rsquo;t be sure from the statement alone.</dd></div>
+              <div><dt><span>4.4</span> What to do</dt><dd>Confirm it with Harbour Cafe before anyone marks the invoice as paid or chases them for it.</dd></div>
+              <div class="f-auto"><dt><span>4.5</span> How I&rsquo;d automate it</dt><dd>Payments with no name go on one short list, each with its most likely invoice. You confirm the match, and nobody has to search for it.</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="sum" aria-labelledby="h-sum">
+        <div class="sum-grid">
+          <div class="sum-total">
+            <h3 class="mono label" id="h-sum">What it adds up to</h3>
+            <p class="big">$2,960</p>
+            <p><strong>to follow up:</strong> $2,300 unpaid, $560 paid twice, $100 paid short</p>
+          </div>
+          <ul class="sum-list">
+            <li><span class="n">3</span><span><strong>calls to make this week,</strong> in order of size</span></li>
+            <li><span class="n">1</span><span><strong>habit to change:</strong> check the invoice number before paying a supplier</span></li>
+            <li><span class="n">4</span><span><strong>checks your team no longer does by hand</strong></span></li>
+          </ul>
+        </div>
+        <div class="sum-foot">
+          <p>What you find depends on your records. Some companies will find more, and some will find nothing. If the check finds less than it costs, you pay nothing.</p>
+          <a class="btn-fill" data-booking href="mailto:chinedumsunday5@gmail.com?subject=15-minute%20call%20about%20our%20records">Check my records</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Then I automate the fix: the main service -->
+  <section class="section fixsec" id="automate" aria-labelledby="h-automate">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 h2--big" id="h-automate">Then I automate the fix</h2>
+        <p class="lede">Finding the problem once helps once. So I build a small system around the tools you already use, and it does the checking every day.</p>
+      </div>
+      <ol class="flow" aria-label="How the system works each day">
+        <li><span class="flow-node" aria-hidden="true"></span><span class="flow-label mono">Collect</span><p>Bank statements, invoices, forms and orders come in from where you keep them.</p></li>
+        <li><span class="flow-node" aria-hidden="true"></span><span class="flow-label mono">Clean</span><p>Dates, names and amounts are put in one format.</p></li>
+        <li><span class="flow-node" aria-hidden="true"></span><span class="flow-label mono">Match</span><p>Payments are matched to invoices, and stock to sales.</p></li>
+        <li><span class="flow-node" aria-hidden="true"></span><span class="flow-label mono">Flag</span><p>Anything doubtful waits for a person.</p></li>
+        <li><span class="flow-node" aria-hidden="true"></span><span class="flow-label mono">Report</span><p>You get one short message each morning.</p></li>
+      </ol>
+      <div class="fix-more">
+        <div>
+          <h3 class="h3">Other jobs I can take off your team</h3>
+          <ul class="jobs">
+            <li>Sending invoices and reminders</li>
+            <li>Turning forms, PDFs and WhatsApp orders into clean records</li>
+            <li>Checking stock against sales</li>
+            <li>Building the daily or weekly report for the owner</li>
+          </ul>
+        </div>
+        <div class="fix-close">
+          <p>We start with one job. You approve how it works before it runs, and nothing is sent or paid without a person&rsquo;s say-so. It&rsquo;s a fixed monthly fee, agreed before I build anything.</p>
+          <div><a class="btn-fill" data-booking href="mailto:chinedumsunday5@gmail.com?subject=15-minute%20call%20about%20our%20records">Book a 15-minute call</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The guarantee -->
+  <section class="band" aria-labelledby="h-guarantee">
+    <div class="wrap">
+      <h2 id="h-guarantee">If the check finds less than it costs, you pay nothing.</h2>
+      <p>This covers the one-week check. We agree its price in writing before I start. I can&rsquo;t promise you&rsquo;ll get every amount back, but you&rsquo;ll know where it is and what to do next. Automating the fix is a separate choice, and there&rsquo;s no pressure to take it.</p>
+    </div>
+  </section>
+
+  <!-- 5. How it works -->
+  <section class="section" aria-labelledby="h-how">
+    <div class="wrap">
+      <h2 class="h2" id="h-how">How it works</h2>
+      <ol class="steps">
+        <li><p class="mono day">Day 1</p><h3>You send the records.</h3><p class="body">Three months of invoices, bank statements and sales. Exports, spreadsheets, PDFs or photos are fine. You can hide customer names.</p></li>
+        <li><p class="mono day">Days 2 to 6</p><h3>I match every row.</h3><p class="body">Anything doubtful is marked for you to confirm. I never guess.</p></li>
+        <li><p class="mono day">Day 7</p><h3>We talk through it.</h3><p class="body">You get the full list, the total, and the three things to fix first.</p></li>
+        <li class="step-after"><p class="mono day">After that, if you want it</p><h3>I automate the fix.</h3><p class="body">We pick the problem that costs you most, and I build that first.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Who checks your records -->
+  <section class="section" aria-labelledby="h-who">
+    <div class="wrap who">
+      <figure class="frame">
+        <span class="c tl" aria-hidden="true"></span><span class="c tr" aria-hidden="true"></span><span class="c bl" aria-hidden="true"></span><span class="c br" aria-hidden="true"></span>
+        <img src="/portrait.jpeg" alt="Chinedum Sunday" width="893" height="1080" loading="lazy">
+        <figcaption class="frame-cap mono"><span>Abuja, NG</span><span>WAT / UTC+1</span></figcaption>
+      </figure>
+      <div class="who-text">
+        <h2 class="h2" id="h-who">You deal with me, not a helpdesk.</h2>
+        <p class="lede">I&rsquo;m Chinedum Sunday, a data engineer in Abuja. I came to data from statistics, so I care most about whether the number is right.</p>
+        <ul class="proof">
+          <li>
+            <p>I built data checks that caught 35 bad rows in the Central Bank of Nigeria&rsquo;s published exchange-rate archive.</p>
+            <a class="mono wipe" href="https://github.com/chinedumsunday/due-fx-analytics-platform" target="_blank" rel="noopener">See the project &#8599;</a>
+          </li>
+          <li>
+            <p>I built a news system that holds back any story that fails a check until a person has looked at it.</p>
+            <a class="mono wipe" href="https://github.com/chinedumsunday/newsdesk" target="_blank" rel="noopener">See the project &#8599;</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Questions -->
+  <section class="section" aria-labelledby="h-faq">
+    <div class="wrap split">
+      <h2 class="h2" id="h-faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Do you need access to our bank account?</summary>
+          <p>No. A statement or export is enough to start. I never need permission to move money.</p>
+        </details>
+        <details>
+          <summary>Is this an audit or tax advice?</summary>
+          <p>No. An audit gives you an opinion on your accounts. I find where money and time are leaking, then build the automation that stops it. Your accountant still handles audits and tax.</p>
+        </details>
+        <details>
+          <summary>We already use accounting software. Why would I need this?</summary>
+          <p>Keep it. Your software records what your team puts in. I check that it&rsquo;s complete and that it agrees with your bank.</p>
+        </details>
+        <details>
+          <summary>Who sees our records?</summary>
+          <p>I do, and only what the task needs. We agree in writing how records are shared, stored and deleted.</p>
+        </details>
+        <details>
+          <summary>What happens to our records afterwards?</summary>
+          <p>We agree that in writing before you send anything, including the date I delete them.</p>
+        </details>
+        <details>
+          <summary>What if you find nothing?</summary>
+          <p>Then you pay nothing, and you know your records are in good shape.</p>
+        </details>
+        <details>
+          <summary>What if I only want the check?</summary>
+          <p>That&rsquo;s fine. You keep the full list, and you can fix things yourself.</p>
+        </details>
+        <details>
+          <summary>What happens if the automation gets something wrong?</summary>
+          <p>Anything it isn&rsquo;t sure about waits for a person, and it never sends money. If something breaks, I fix it as part of the monthly fee.</p>
+        </details>
+        <details>
+          <summary>Do you work with companies outside Nigeria?</summary>
+          <p>Yes. The work is remote.</p>
+        </details>
+        <details>
+          <summary>How can we pay?</summary>
+          <p>By bank transfer. Ask me if you need another option.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Closing -->
+  <section class="section closing" aria-labelledby="h-close">
+    <div class="wrap">
+      <h2 id="h-close">Who still owes you money?</h2>
+      <p class="lede">In fifteen minutes, we can work out what&rsquo;s leaking and whether it&rsquo;s worth automating.</p>
+      <div><a class="btn-fill" data-booking href="mailto:chinedumsunday5@gmail.com?subject=15-minute%20call%20about%20our%20records">Book a 15-minute call</a></div>
+      <p class="contact-line">
+        <span>Or email me at <a class="email" href="mailto:chinedumsunday5@gmail.com?subject=Missing%20Money%20Check">chinedumsunday5@gmail.com</a></span>
+        <a class="mono wipe muted" href="tel:+2349011414212" style="font-size:12px;letter-spacing:0.16em">+234 901 141 4212</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer mono">
+  <div class="wrap">
+    <span>Chinedum Sunday</span>
+    <a class="footer-portfolio wipe" href="/">Portfolio</a>
+    <span>Abuja, WAT (UTC+1)</span>
+    <span id="year">&copy; 2026</span>
+  </div>
+</footer>
+</body>
+</html>
